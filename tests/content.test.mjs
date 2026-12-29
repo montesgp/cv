@@ -1,30 +1,30 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { languageCodes, portfolioContent, themeKeys } from "../src/content/portfolio.ts";
+import { languageCodes, cvContent, themeKeys } from "../src/content/cv.ts";
 import { cvPdfExportLanguages } from "../src/utils/cvExports.ts";
 
-test("portfolio exposes the required language and theme options", () => {
+test("online CV exposes the required language and theme options", () => {
   assert.deepEqual([...languageCodes], ["en", "es"]);
   assert.deepEqual([...cvPdfExportLanguages], [...languageCodes]);
   assert.deepEqual([...themeKeys], ["editorial", "vercel"]);
 
   for (const code of languageCodes) {
-    assert.ok(portfolioContent.locales[code], `missing locale ${code}`);
+    assert.ok(cvContent.locales[code], `missing locale ${code}`);
     assert.ok(
-      portfolioContent.languages.some((language) => language.code === code),
+      cvContent.languages.some((language) => language.code === code),
       `missing language selector option ${code}`
     );
   }
 
-  assert.ok(portfolioContent.themes.some((theme) => theme.key === "editorial" && theme.label.en === "Editorial" && theme.label.es === "Editorial"));
-  assert.ok(portfolioContent.themes.some((theme) => theme.key === "vercel" && theme.label.en === "Vercel" && theme.label.es === "Vercel"));
-  assert.equal(portfolioContent.themes.length, 2);
-  assert.equal(portfolioContent.languages.length, 2);
+  assert.ok(cvContent.themes.some((theme) => theme.key === "editorial" && theme.label.en === "Editorial" && theme.label.es === "Editorial"));
+  assert.ok(cvContent.themes.some((theme) => theme.key === "vercel" && theme.label.en === "Vercel" && theme.label.es === "Vercel"));
+  assert.equal(cvContent.themes.length, 2);
+  assert.equal(cvContent.languages.length, 2);
 });
 
-test("portfolio shell defaults to Spanish language and Vercel theme", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+test("CV shell defaults to Spanish language and Vercel theme", async () => {
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
 
   assert.match(shell, /useState<LanguageCode>\("es"\)/);
   assert.match(shell, /useState<ThemeKey>\("vercel"\)/);
@@ -40,30 +40,30 @@ test("portfolio shell defaults to Spanish language and Vercel theme", async () =
 });
 
 test("verified identity and contact facts are present without private CV data", () => {
-  assert.equal(portfolioContent.profile.name, "Patricio Montes Güemez");
-  assert.deepEqual(portfolioContent.profile.title, {
+  assert.equal(cvContent.profile.name, "Patricio Montes Güemez");
+  assert.deepEqual(cvContent.profile.title, {
     en: "Software Engineer",
     es: "Ingeniero de Software"
   });
-  assert.equal(portfolioContent.profile.email, "montesgpatricio@gmail.com");
-  assert.equal(portfolioContent.profile.whatsapp, "https://wa.me/5491140518040");
+  assert.equal(cvContent.profile.email, "montesgpatricio@gmail.com");
+  assert.equal(cvContent.profile.whatsapp, "https://wa.me/5491140518040");
   assert.equal(
-    portfolioContent.profile.linkedin,
+    cvContent.profile.linkedin,
     "https://www.linkedin.com/in/patricio-montes-88212448/"
   );
-  assert.deepEqual(Object.keys(portfolioContent.profile).sort(), [
+  assert.deepEqual(Object.keys(cvContent.profile).sort(), [
     "email",
     "github",
     "linkedin",
     "name",
-    "portfolio",
     "title",
+    "website",
     "whatsapp"
   ]);
 
   const publicText = JSON.stringify({
-    profile: portfolioContent.profile,
-    contact: Object.fromEntries(languageCodes.map((code) => [code, portfolioContent.locales[code].sections.contact]))
+    profile: cvContent.profile,
+    contact: Object.fromEntries(languageCodes.map((code) => [code, cvContent.locales[code].sections.contact]))
   });
   for (const forbidden of [
     /\bDNI\b/i,
@@ -78,14 +78,14 @@ test("verified identity and contact facts are present without private CV data", 
   }
 
   for (const code of languageCodes) {
-    const contact = portfolioContent.locales[code].sections.contact;
+    const contact = cvContent.locales[code].sections.contact;
     assert.match(contact.whatsappLabel, /WhatsApp/i);
     assert.match(contact.emailLabel, /mail|email|correo/i);
     assert.match(contact.linkedinLabel, /LinkedIn/i);
     assert.match(contact.githubLabel, /GitHub/i);
-    assert.match(contact.portfolioLabel, /portfolio/i);
+    assert.match(contact.websiteLabel, /CV/);
 
-    const exportCopy = portfolioContent.locales[code].exports;
+    const exportCopy = cvContent.locales[code].exports;
     const publicExportText = JSON.stringify(exportCopy);
     assert.match(publicExportText, /Modern PDF|PDF moderno|PDF moderno/i);
     assert.match(publicExportText, /ATS PDF|PDF ATS/i);
@@ -95,7 +95,7 @@ test("verified identity and contact facts are present without private CV data", 
 });
 
 test("experience timeline keeps verified roles, dates, and localized copy", () => {
-  const urbetrack = portfolioContent.experience.find((item) => item.company === "Urbetrack");
+  const urbetrack = cvContent.experience.find((item) => item.company === "Urbetrack");
   assert.ok(urbetrack);
   assert.equal(urbetrack.role, "Sr .Net Developer");
   assert.equal(urbetrack.period.en, "July 2024 — April 2026");
@@ -104,14 +104,14 @@ test("experience timeline keeps verified roles, dates, and localized copy", () =
   assert.match(urbetrack.highlights.en[1], /router for balanced LLM distribution/);
   assert.match(urbetrack.highlights.es[1], /router para distribución balanceada de LLMs/);
 
-  const architect = portfolioContent.experience.find(
+  const architect = cvContent.experience.find(
     (item) => item.company === "UNX Digital / Grupo Prominente" && item.role === "Software Architect"
   );
   assert.ok(architect);
   assert.ok(architect.tech.includes("Ocelot"));
   assert.ok(architect.highlights.en.join(" ").includes("OIDC"));
 
-  for (const item of portfolioContent.experience) {
+  for (const item of cvContent.experience) {
     for (const code of languageCodes) {
       assert.ok(item.period[code], `${item.company} missing ${code} period`);
       assert.ok(item.highlights[code].length > 0, `${item.company} missing ${code} highlights`);
@@ -121,7 +121,7 @@ test("experience timeline keeps verified roles, dates, and localized copy", () =
 
 test("hero focus chips use the requested professional positioning only", () => {
   for (const code of languageCodes) {
-    assert.deepEqual(portfolioContent.locales[code].hero.focusAreas, [
+    assert.deepEqual(cvContent.locales[code].hero.focusAreas, [
       ".NET",
       "Angular",
       "Google Cloud",
@@ -129,8 +129,8 @@ test("hero focus chips use the requested professional positioning only", () => {
       "Clean Code",
       "Clean Architecture"
     ]);
-    assert.equal(portfolioContent.locales[code].hero.focusAreas.includes("AI-First"), false);
-    assert.equal(portfolioContent.locales[code].hero.focusAreas.includes("Code review"), false);
+    assert.equal(cvContent.locales[code].hero.focusAreas.includes("AI-First"), false);
+    assert.equal(cvContent.locales[code].hero.focusAreas.includes("Code review"), false);
   }
 });
 
@@ -141,7 +141,7 @@ test("page profile summary is concise, human-directed, and excludes automation",
   };
 
   for (const code of languageCodes) {
-    const summary = portfolioContent.locales[code].hero.subtitle;
+    const summary = cvContent.locales[code].hero.subtitle;
 
     assert.equal(summary, expectedSummaries[code]);
     assert.ok(summary.length <= 280, `${code} summary must stay suitable for PDF layout`);
@@ -162,7 +162,7 @@ test("page profile summary is concise, human-directed, and excludes automation",
 });
 
 test("experience ownership and same-company data preserve verified CV facts", () => {
-  const codeicusItems = portfolioContent.experience.filter((item) => item.company === "Codeicus");
+  const codeicusItems = cvContent.experience.filter((item) => item.company === "Codeicus");
 
   assert.equal(codeicusItems.length, 2);
   assert.equal(codeicusItems[0].role, "Ssr .Net Developer");
@@ -191,7 +191,7 @@ test("experience ownership and same-company data preserve verified CV facts", ()
   assert.match(codeicusItems[1].highlights.en.join(" "), /supermarket shelf survey app/i);
   assert.match(codeicusItems[1].highlights.en.join(" "), /WCF communication module/i);
 
-  const luxsysItems = portfolioContent.experience.filter((item) => item.company === "Luxsys S.R.L");
+  const luxsysItems = cvContent.experience.filter((item) => item.company === "Luxsys S.R.L");
   assert.equal(luxsysItems.length, 2);
   assert.equal(luxsysItems[0].role, "IT Developer");
   assert.equal(luxsysItems[0].period.en, "October 2016 — December 2018");
@@ -200,14 +200,14 @@ test("experience ownership and same-company data preserve verified CV facts", ()
   assert.equal(luxsysItems[1].period.en, "December 2018 — October 2019");
   assert.equal(luxsysItems[1].period.es, "Diciembre 2018 — Octubre 2019");
   assert.equal(
-    portfolioContent.experience.some(
+    cvContent.experience.some(
       (item) => ["IT Developer", "Technical Leader"].includes(item.role) && item.company !== "Luxsys S.R.L"
     ),
     false,
     "Technical Leader and IT Developer must be owned by Luxsys S.R.L exactly"
   );
 
-  const unxItems = portfolioContent.experience.filter((item) => item.company === "UNX Digital / Grupo Prominente");
+  const unxItems = cvContent.experience.filter((item) => item.company === "UNX Digital / Grupo Prominente");
   assert.equal(unxItems.length, 2);
   assert.deepEqual(
     unxItems.map((item) => item.role),
@@ -219,7 +219,7 @@ test("experience ownership and same-company data preserve verified CV facts", ()
   assert.equal(unxItems[1].period.en, "April 2022 — November 2022");
   assert.equal(unxItems[1].period.es, "Abril 2022 — Noviembre 2022");
 
-  const publicText = JSON.stringify(portfolioContent);
+  const publicText = JSON.stringify(cvContent);
   for (const forbidden of [
     /ECIC Systems/,
     /Technical Support/,
@@ -239,7 +239,7 @@ test("experience ownership and same-company data preserve verified CV facts", ()
 });
 
 test("each public experience exposes a reference person with role and phone", () => {
-  for (const item of portfolioContent.experience) {
+  for (const item of cvContent.experience) {
     assert.notEqual(item.company, "ECIC Systems", "ECIC must not be added as a public experience");
     assert.ok(item.reference, `${item.company} ${item.role} is missing a reference person`);
     assert.equal(typeof item.reference.name, "string", `${item.company} ${item.role} reference needs a name`);
@@ -252,7 +252,7 @@ test("each public experience exposes a reference person with role and phone", ()
 });
 
 test("Luxsys role technologies preserve the requested role-specific distinctions", () => {
-  const luxsysItems = portfolioContent.experience.filter((item) => item.company === "Luxsys S.R.L");
+  const luxsysItems = cvContent.experience.filter((item) => item.company === "Luxsys S.R.L");
   const itDeveloper = luxsysItems.find((item) => item.role === "IT Developer");
   const technicalLeader = luxsysItems.find((item) => item.role === "Technical Leader");
 
@@ -274,7 +274,7 @@ test("Luxsys role technologies preserve the requested role-specific distinctions
 });
 
 test("education avoids unverified graduation or fluency claims", () => {
-  const engineering = portfolioContent.education.find((item) =>
+  const engineering = cvContent.education.find((item) =>
     item.institution.includes("Universidad Tecnológica Nacional")
   );
   assert.ok(engineering);
@@ -283,26 +283,26 @@ test("education avoids unverified graduation or fluency claims", () => {
   assert.equal(engineering.details.en, "");
   assert.equal(engineering.details.es, "");
 
-  const englishTraining = portfolioContent.education.filter((item) =>
+  const englishTraining = cvContent.education.filter((item) =>
     item.name.en.includes("English training")
   );
   assert.equal(englishTraining.length, 1);
   assert.equal(englishTraining[0].institution, "Education First");
   assert.equal(englishTraining[0].details.en, "Level 9/16, basic professional competence.");
   assert.equal(englishTraining[0].details.es, "Nivel 9/16, competencia básica profesional.");
-  assert.doesNotMatch(JSON.stringify(portfolioContent), /Listed without adding unverified graduation or current-status claims\.|Se lista sin agregar egreso ni estado actual no verificado\./);
-  assert.equal(JSON.stringify(portfolioContent).includes("Open English"), false);
+  assert.doesNotMatch(JSON.stringify(cvContent), /Listed without adding unverified graduation or current-status claims\.|Se lista sin agregar egreso ni estado actual no verificado\./);
+  assert.equal(JSON.stringify(cvContent).includes("Open English"), false);
 });
 
 test("education cards omit an empty details paragraph", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
 
   assert.match(shell, /\{localize\(item\.details, language\) \? \([\s\S]*<p className="mt-4 text-sm leading-7 opacity-85">\{localize\(item\.details, language\)\}<\/p>[\s\S]*: null\}/);
 });
 
 test("added skills and verified public projects are present", () => {
   const genericMaterialFramework = ["Material", "Design"].join(" ");
-  const frameworks = portfolioContent.skills.find((group) => group.name.en === "Frameworks");
+  const frameworks = cvContent.skills.find((group) => group.name.en === "Frameworks");
   assert.ok(frameworks, "missing Frameworks skill group");
   assert.ok(frameworks.items.includes("Angular Material"), "Frameworks must include Angular Material");
   for (const framework of ["Next.js", "React", "Vue"]) {
@@ -310,45 +310,45 @@ test("added skills and verified public projects are present", () => {
   }
   assert.equal(frameworks.items.includes(genericMaterialFramework), false, "must not add generic Material framework");
 
-  const sideas = portfolioContent.experience.find((item) => item.company === "Sideas");
+  const sideas = cvContent.experience.find((item) => item.company === "Sideas");
   assert.ok(sideas, "missing Sideas experience");
   assert.ok(sideas.tech.includes("Angular Material"), "Sideas tech must keep Angular Material");
   assert.ok(sideas.tech.includes("CI/CD"), "Sideas must include CI/CD");
 
-  const codeicusRoles = portfolioContent.experience.filter((item) => item.company === "Codeicus");
+  const codeicusRoles = cvContent.experience.filter((item) => item.company === "Codeicus");
   assert.ok(codeicusRoles.every((item) => item.tech.includes("CI/CD")), "Codeicus roles must include CI/CD");
 
-  const databases = portfolioContent.skills.find((group) => group.name.en === "Databases");
+  const databases = cvContent.skills.find((group) => group.name.en === "Databases");
   assert.ok(databases, "missing Databases skill group");
   assert.ok(databases.items.includes("Supabase"));
   assert.ok(databases.items.includes("MongoDB"));
 
-  const designAndQa = portfolioContent.skills.find((group) => group.name.en === "Design and QA");
+  const designAndQa = cvContent.skills.find((group) => group.name.en === "Design and QA");
   assert.ok(designAndQa, "missing Design and QA skill group");
   for (const tool of ["Excalidraw", "Figma"]) {
     assert.ok(designAndQa.items.includes(tool), `missing ${tool}`);
   }
 
-  const circuit = portfolioContent.projects.find((project) => project.link === "https://circuitoarredepadel.com/");
+  const circuit = cvContent.projects.find((project) => project.link === "https://circuitoarredepadel.com/");
   assert.ok(circuit, "missing sports circuit project");
   assert.equal(circuit.name, "Gestión de circuito deportivo");
   assert.match(circuit.description.en, /tournaments/i);
   assert.match(circuit.description.es, /torneos/i);
 
-  const incoders = portfolioContent.projects.find((project) => project.link === "https://www.incoders.com.ar/");
+  const incoders = cvContent.projects.find((project) => project.link === "https://www.incoders.com.ar/");
   assert.ok(incoders, "missing Incoders project");
   assert.match(incoders.description.en, /admin panel/i);
   assert.match(incoders.description.en, /financial dashboard/i);
 });
 
-test("portfolio content removes forbidden visible tools, replaces unit test wording, and adds Docker", () => {
+test("CV content removes forbidden visible tools, replaces unit test wording, and adds Docker", () => {
   const forbiddenTools = [
     ["Post", "man"].join(""),
     ["Soap", "UI"].join(""),
     ["Obsid", "ian"].join("")
   ];
   const legacyUnitTestTool = ["J", "Unit"].join("");
-  const publicText = JSON.stringify(portfolioContent);
+  const publicText = JSON.stringify(cvContent);
 
   for (const forbiddenTool of forbiddenTools) {
     assert.doesNotMatch(publicText, new RegExp(`\\b${forbiddenTool}\\b`, "i"));
@@ -357,48 +357,48 @@ test("portfolio content removes forbidden visible tools, replaces unit test word
   assert.doesNotMatch(publicText, new RegExp(`\\b${legacyUnitTestTool}\\b`, "i"));
   assert.match(publicText, /\bxUnit\b/);
 
-  const designAndQa = portfolioContent.skills.find((group) => group.name.en === "Design and QA");
+  const designAndQa = cvContent.skills.find((group) => group.name.en === "Design and QA");
   assert.ok(designAndQa?.items.includes("xUnit"), "Design and QA must include xUnit");
   for (const forbiddenTool of forbiddenTools) {
     assert.equal(designAndQa?.items.includes(forbiddenTool), false);
   }
 
-  const platforms = portfolioContent.skills.find((group) => group.name.en === "Platforms");
+  const platforms = cvContent.skills.find((group) => group.name.en === "Platforms");
   assert.ok(platforms?.items.includes("Docker"), "Platforms must include Docker");
   assert.ok(platforms?.items.includes("AWS Rekognition"), "Platforms must include AWS Rekognition");
 
-  const principles = portfolioContent.skills[0];
+  const principles = cvContent.skills[0];
   assert.deepEqual(principles.items, ["SOLID", "KISS", "Scrum"]);
 });
 
 test("contact title copy matches requested bilingual bottom CTA", () => {
   assert.equal(
-    portfolioContent.locales.es.sections.contact.title,
+    cvContent.locales.es.sections.contact.title,
     "Hablemos sobre software, tecnología y soluciones preparadas para crecer."
   );
   assert.equal(
-    portfolioContent.locales.en.sections.contact.title,
+    cvContent.locales.en.sections.contact.title,
     "Let’s talk about software, technology, and solutions built to grow."
   );
 });
 
 
 test("skills move Redis from Platforms to Databases without duplicates", () => {
-  const databases = portfolioContent.skills.find((group) => group.name.en === "Databases");
-  const platforms = portfolioContent.skills.find((group) => group.name.en === "Platforms");
+  const databases = cvContent.skills.find((group) => group.name.en === "Databases");
+  const platforms = cvContent.skills.find((group) => group.name.en === "Platforms");
 
   assert.ok(databases, "missing Databases skill group");
   assert.ok(platforms, "missing Platforms skill group");
   assert.ok(databases.items.includes("Redis"), "Databases must include Redis");
   assert.equal(platforms.items.includes("Redis"), false, "Platforms must not include Redis");
 
-  const allSkillItems = portfolioContent.skills.flatMap((group) => group.items);
+  const allSkillItems = cvContent.skills.flatMap((group) => group.items);
   assert.equal(allSkillItems.filter((item) => item === "Redis").length, 1, "Redis must not be duplicated");
 });
 
 test("project contexts use corrected company and institution associations", () => {
-  const siegwerk = portfolioContent.projects.find((project) => project.name === "Siegwerk São Paulo implementation");
-  const utnRosario = portfolioContent.projects.find((project) => project.name === "UTN FRRO research project");
+  const siegwerk = cvContent.projects.find((project) => project.name === "Siegwerk São Paulo implementation");
+  const utnRosario = cvContent.projects.find((project) => project.name === "UTN FRRO research project");
 
   assert.ok(siegwerk);
   assert.equal(siegwerk.context.en, "Luxsys S.R.L — June 2018");
@@ -409,22 +409,22 @@ test("project contexts use corrected company and institution associations", () =
 });
 
 test("hero card back exposes accessible bilingual professional descriptions", () => {
-  assert.match(portfolioContent.locales.es.hero.cardBack, /Más de 10 años de experiencia/);
-  assert.match(portfolioContent.locales.es.hero.cardBack, /Clean Code y Clean Architecture/);
-  assert.match(portfolioContent.locales.es.hero.cardBack, /Domain-Driven Design/);
-  assert.match(portfolioContent.locales.es.hero.cardBack, /agentes de Inteligencia Artificial especializados/);
-  assert.match(portfolioContent.locales.en.hero.cardBack, /More than 10 years of experience/);
-  assert.match(portfolioContent.locales.en.hero.cardBack, /Clean Code and Clean Architecture/);
-  assert.match(portfolioContent.locales.en.hero.cardBack, /Domain-Driven Design/);
-  assert.match(portfolioContent.locales.en.hero.cardBack, /specialized Artificial Intelligence agents/);
+  assert.match(cvContent.locales.es.hero.cardBack, /Más de 10 años de experiencia/);
+  assert.match(cvContent.locales.es.hero.cardBack, /Clean Code y Clean Architecture/);
+  assert.match(cvContent.locales.es.hero.cardBack, /Domain-Driven Design/);
+  assert.match(cvContent.locales.es.hero.cardBack, /agentes de Inteligencia Artificial especializados/);
+  assert.match(cvContent.locales.en.hero.cardBack, /More than 10 years of experience/);
+  assert.match(cvContent.locales.en.hero.cardBack, /Clean Code and Clean Architecture/);
+  assert.match(cvContent.locales.en.hero.cardBack, /Domain-Driven Design/);
+  assert.match(cvContent.locales.en.hero.cardBack, /specialized Artificial Intelligence agents/);
   for (const code of languageCodes) {
-    assert.match(portfolioContent.locales[code].hero.cardBack, /https:\/\/github\.com\/montesgp/);
-    assert.doesNotMatch(portfolioContent.locales[code].hero.cardBack, /automation|automatización/i);
+    assert.match(cvContent.locales[code].hero.cardBack, /https:\/\/github\.com\/montesgp/);
+    assert.doesNotMatch(cvContent.locales[code].hero.cardBack, /automation|automatización/i);
   }
 
   for (const code of languageCodes) {
-    assert.ok(portfolioContent.locales[code].hero.flipToBackLabel);
-    assert.ok(portfolioContent.locales[code].hero.flipToFrontLabel);
+    assert.ok(cvContent.locales[code].hero.flipToBackLabel);
+    assert.ok(cvContent.locales[code].hero.flipToFrontLabel);
   }
 });
 
@@ -445,11 +445,11 @@ test("project dependencies stay clean of heavy PDF and Excel packages", async ()
 
 test("website contact intros invite visitors to the GitHub portfolio without entering PDF exports", async () => {
   assert.equal(
-    portfolioContent.locales.en.sections.contact.intro,
+    cvContent.locales.en.sections.contact.intro,
     "Choose the channel that fits the conversation: WhatsApp for direct coordination, email for detailed context, or LinkedIn for professional networking. You can also explore my work in the GitHub portfolio."
   );
   assert.equal(
-    portfolioContent.locales.es.sections.contact.intro,
+    cvContent.locales.es.sections.contact.intro,
     "Eleg\u00ed el canal que mejor se ajuste a la conversaci\u00f3n: WhatsApp para coordinaci\u00f3n directa, email para contexto detallado o LinkedIn para contacto profesional. Tambi\u00e9n pod\u00e9s explorar mi trabajo en el portfolio de GitHub."
   );
 
@@ -458,10 +458,10 @@ test("website contact intros invite visitors to the GitHub portfolio without ent
 });
 
 test("Receipt Risk Detector is the newest shipped project with localized demo and source links", () => {
-  const receiptRiskDetector = portfolioContent.projects.find((project) => project.name === "Receipt Risk Detector");
+  const receiptRiskDetector = cvContent.projects.find((project) => project.name === "Receipt Risk Detector");
 
   assert.ok(receiptRiskDetector, "missing Receipt Risk Detector shipped project");
-  assert.equal(portfolioContent.projects[0], receiptRiskDetector, "newest shipped project must lead the visual project list");
+  assert.equal(cvContent.projects[0], receiptRiskDetector, "newest shipped project must lead the visual project list");
   assert.deepEqual(receiptRiskDetector.context, {
     en: "Open-source POC — 2026",
     es: "POC open source — 2026"
@@ -473,8 +473,8 @@ test("Receipt Risk Detector is the newest shipped project with localized demo an
   assert.equal(receiptRiskDetector.link, "https://receipt-risk-detector-web-production.up.railway.app/");
   assert.equal(receiptRiskDetector.sourceLink, "https://github.com/montesgp/receipt-risk-detector");
 
-  assert.equal(portfolioContent.locales.en.sections.projects.demoLinkLabel, "Open demo");
-  assert.equal(portfolioContent.locales.en.sections.projects.sourceLinkLabel, "View source code");
-  assert.equal(portfolioContent.locales.es.sections.projects.demoLinkLabel, "Abrir demo");
-  assert.equal(portfolioContent.locales.es.sections.projects.sourceLinkLabel, "Ver código fuente");
+  assert.equal(cvContent.locales.en.sections.projects.demoLinkLabel, "Open demo");
+  assert.equal(cvContent.locales.en.sections.projects.sourceLinkLabel, "View source code");
+  assert.equal(cvContent.locales.es.sections.projects.demoLinkLabel, "Abrir demo");
+  assert.equal(cvContent.locales.es.sections.projects.sourceLinkLabel, "Ver código fuente");
 });

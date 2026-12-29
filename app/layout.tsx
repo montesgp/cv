@@ -4,8 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Patricio Montes Güemez | Software Engineer",
   description:
-    "Multilingual static portfolio for Patricio Montes Güemez, a Software Engineer focused on .NET APIs, cloud integrations, and engineering tooling.",
-  applicationName: "Patricio Montes Güemez Portfolio",
+    "Multilingual static online CV for Patricio Montes Güemez, a Software Engineer focused on .NET APIs, cloud integrations, and engineering tooling.",
+  applicationName: "Patricio Montes Güemez CV",
   authors: [{ name: "Patricio Montes Güemez" }],
   creator: "Patricio Montes Güemez",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Patricio Montes Güemez | Software Engineer",
     description:
-      "Static multilingual portfolio highlighting verified experience in .NET, APIs, cloud platforms, integrations, and engineering workflows.",
+      "Static multilingual online CV highlighting verified experience in .NET, APIs, cloud platforms, integrations, and engineering workflows.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["es_AR", "pt_BR"]

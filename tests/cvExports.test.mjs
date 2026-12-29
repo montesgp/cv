@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
-import { languageCodes, portfolioContent } from "../src/content/portfolio.ts";
+import { languageCodes, cvContent } from "../src/content/cv.ts";
 import { cvPdfExports, cvPdfExportLanguages, cvPdfVariants, getCvPdfExports } from "../src/utils/cvExports.ts";
 
 function extractPdfText(pdf) {
@@ -107,7 +107,7 @@ test("CV exports do not use legacy unsuffixed English PDF assets", () => {
 });
 
 test("generated Modern and ATS PDFs include localized Receipt Risk Detector content and clickable links", async () => {
-  const receiptRiskDetector = portfolioContent.projects.find((project) => project.name === "Receipt Risk Detector");
+  const receiptRiskDetector = cvContent.projects.find((project) => project.name === "Receipt Risk Detector");
   assert.ok(receiptRiskDetector, "missing Receipt Risk Detector project content");
 
   for (const language of cvPdfExportLanguages) {
@@ -136,8 +136,8 @@ test("generated Modern and ATS PDFs include localized Receipt Risk Detector cont
 });
 
 test("generated project links remain blue and clickable without tinting following project content", async () => {
-  const receiptRiskDetector = portfolioContent.projects.find((project) => project.name === "Receipt Risk Detector");
-  const followingProject = portfolioContent.projects.find((project) => project.name === "Gestión de circuito deportivo");
+  const receiptRiskDetector = cvContent.projects.find((project) => project.name === "Receipt Risk Detector");
+  const followingProject = cvContent.projects.find((project) => project.name === "Gestión de circuito deportivo");
   assert.ok(receiptRiskDetector);
   assert.ok(followingProject);
 
@@ -227,10 +227,10 @@ test("CV exports resolve localized downloadable assets by active language", asyn
 
 test("CV export assets are EN/ES only with no Portuguese PDFs remaining", async () => {
 
-  const databases = portfolioContent.skills.find((group) => group.name.en === "Databases");
-  const platforms = portfolioContent.skills.find((group) => group.name.en === "Platforms");
-  const siegwerk = portfolioContent.projects.find((project) => project.name === "Siegwerk São Paulo implementation");
-  const utnRosario = portfolioContent.projects.find((project) => project.name === "UTN FRRO research project");
+  const databases = cvContent.skills.find((group) => group.name.en === "Databases");
+  const platforms = cvContent.skills.find((group) => group.name.en === "Platforms");
+  const siegwerk = cvContent.projects.find((project) => project.name === "Siegwerk São Paulo implementation");
+  const utnRosario = cvContent.projects.find((project) => project.name === "UTN FRRO research project");
   assert.ok(databases?.items.includes("Redis"), "Databases must include Redis");
   assert.equal(platforms?.items.includes("Redis"), false);
   assert.ok(platforms?.items.includes("AWS Rekognition"));
@@ -266,7 +266,7 @@ test("generated PDF assets keep public contact privacy constraints", async () =>
 
 test("generated PDF summaries mirror the concise page summary", async () => {
   for (const language of languageCodes) {
-    const expectedSummary = portfolioContent.locales[language].hero.subtitle;
+    const expectedSummary = cvContent.locales[language].hero.subtitle;
 
     for (const variant of cvPdfVariants) {
       const pdf = await readFile(new URL(`../public/downloads/${getCvPdfExports(language)[variant].fileName}`, import.meta.url));
@@ -297,12 +297,12 @@ test("generated PDF CVs mirror corrected page data", async () => {
     ["Obsid", "ian"].join("")
   ];
   const legacyUnitTestTool = ["J", "Unit"].join("");
-  const pageText = JSON.stringify(portfolioContent);
-  const frameworks = portfolioContent.skills.find((group) => group.name.en === "Frameworks");
-  const sideas = portfolioContent.experience.find((item) => item.company === "Sideas");
-  const unxItems = portfolioContent.experience.filter((item) => item.company === "UNX Digital / Grupo Prominente");
-  const codeicusItems = portfolioContent.experience.filter((item) => item.company === "Codeicus");
-  const luxsysItems = portfolioContent.experience.filter((item) => item.company === "Luxsys S.R.L");
+  const pageText = JSON.stringify(cvContent);
+  const frameworks = cvContent.skills.find((group) => group.name.en === "Frameworks");
+  const sideas = cvContent.experience.find((item) => item.company === "Sideas");
+  const unxItems = cvContent.experience.filter((item) => item.company === "UNX Digital / Grupo Prominente");
+  const codeicusItems = cvContent.experience.filter((item) => item.company === "Codeicus");
+  const luxsysItems = cvContent.experience.filter((item) => item.company === "Luxsys S.R.L");
 
   assert.deepEqual([...languageCodes], ["en", "es"]);
   assert.deepEqual([...cvPdfExportLanguages], ["en", "es"]);
@@ -345,10 +345,10 @@ test("generated PDF CVs mirror corrected page data", async () => {
   );
 
 
-  const databases = portfolioContent.skills.find((group) => group.name.en === "Databases");
-  const platforms = portfolioContent.skills.find((group) => group.name.en === "Platforms");
-  const siegwerk = portfolioContent.projects.find((project) => project.name === "Siegwerk São Paulo implementation");
-  const utnRosario = portfolioContent.projects.find((project) => project.name === "UTN FRRO research project");
+  const databases = cvContent.skills.find((group) => group.name.en === "Databases");
+  const platforms = cvContent.skills.find((group) => group.name.en === "Platforms");
+  const siegwerk = cvContent.projects.find((project) => project.name === "Siegwerk São Paulo implementation");
+  const utnRosario = cvContent.projects.find((project) => project.name === "UTN FRRO research project");
   assert.ok(databases?.items.includes("Redis"), "Databases must include Redis");
   assert.equal(platforms?.items.includes("Redis"), false);
   assert.ok(platforms?.items.includes("AWS Rekognition"));
@@ -424,7 +424,7 @@ test("generated PDF CVs mirror corrected page data", async () => {
 });
 
 test("generated Modern and ATS PDFs include references for every public experience", async () => {
-  for (const item of portfolioContent.experience) {
+  for (const item of cvContent.experience) {
     assert.ok(item.reference, `${item.company} ${item.role} is missing a reference person`);
     assert.match(item.reference.name.trim(), /\S/, `${item.company} ${item.role} reference name cannot be blank`);
     assert.match(item.reference.role.trim(), /\S/, `${item.company} ${item.role} reference role/title cannot be blank`);
@@ -436,7 +436,7 @@ test("generated Modern and ATS PDFs include references for every public experien
       const pdf = await readFile(new URL(`../public/downloads/${getCvPdfExports(language)[variant].fileName}`, import.meta.url));
       const pdfText = extractPdfText(pdf);
 
-      for (const item of portfolioContent.experience) {
+      for (const item of cvContent.experience) {
         const experienceText = textThrough(pdfText, item.company, item.reference.phone);
 
         assert.match(experienceText, new RegExp(item.role.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -449,7 +449,7 @@ test("generated Modern and ATS PDFs include references for every public experien
 });
 
 test("generated Modern and ATS PDFs preserve the requested Luxsys role-specific technologies", async () => {
-  const luxsysItems = portfolioContent.experience.filter((item) => item.company === "Luxsys S.R.L");
+  const luxsysItems = cvContent.experience.filter((item) => item.company === "Luxsys S.R.L");
   const itDeveloper = luxsysItems.find((item) => item.role === "IT Developer");
   const technicalLeader = luxsysItems.find((item) => item.role === "Technical Leader");
 
@@ -484,10 +484,10 @@ test("generated Modern and ATS PDFs preserve the requested Luxsys role-specific 
 });
 
 test("web content and generated CVs use Microsoft Azure terminology", async () => {
-  const urbetrack = portfolioContent.experience.find((item) => item.company === "Urbetrack");
-  const sideas = portfolioContent.experience.find((item) => item.company === "Sideas");
-  const platforms = portfolioContent.skills.find((group) => group.name.en === "Platforms");
-  const webContent = JSON.stringify(portfolioContent);
+  const urbetrack = cvContent.experience.find((item) => item.company === "Urbetrack");
+  const sideas = cvContent.experience.find((item) => item.company === "Sideas");
+  const platforms = cvContent.skills.find((group) => group.name.en === "Platforms");
+  const webContent = JSON.stringify(cvContent);
 
   assert.ok(urbetrack?.tech.includes("Microsoft Azure"));
   assert.ok(sideas?.tech.includes("Microsoft Azure"));
@@ -510,7 +510,7 @@ test("generated CVs include CI/CD for Urbetrack, Sideas, and Codeicus roles", as
   const companies = ["Urbetrack", "Sideas", "Codeicus"];
 
   for (const company of companies) {
-    const roles = portfolioContent.experience.filter((item) => item.company === company);
+    const roles = cvContent.experience.filter((item) => item.company === company);
     assert.ok(roles.length > 0, `${company} roles must be present`);
     assert.ok(roles.every((item) => item.tech.includes("CI/CD")), `${company} roles must include CI/CD`);
   }

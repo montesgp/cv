@@ -37,7 +37,7 @@ jobs:
       - name: Verify static export
         run: npm run verify
         env:
-          NEXT_PUBLIC_BASE_PATH: /portfolio
+          NEXT_PUBLIC_BASE_PATH: /cv
 
       - name: Preserve Next.js static assets on Pages
         run: touch out/.nojekyll

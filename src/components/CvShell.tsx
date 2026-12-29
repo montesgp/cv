@@ -4,16 +4,16 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type {
   LanguageCode,
   LocalizedList,
-  PortfolioContent,
+  CvContent,
   ThemeKey
-} from "@/content/portfolio";
+} from "@/content/cv";
 import { getCvPdfExports } from "@/utils/cvExports";
 
-type PortfolioShellProps = {
-  content: PortfolioContent;
+type CvShellProps = {
+  content: CvContent;
 };
 
-type ExperienceItem = PortfolioContent["experience"][number];
+type ExperienceItem = CvContent["experience"][number];
 type ExperienceGroup = {
   company: string;
   grouped: boolean;
@@ -153,7 +153,7 @@ function SectionHeading({
   );
 }
 
-export default function PortfolioShell({ content }: PortfolioShellProps) {
+export default function CvShell({ content }: CvShellProps) {
   const [language, setLanguage] = useState<LanguageCode>("es");
   const [theme, setTheme] = useState<ThemeKey>("vercel");
 
@@ -278,7 +278,7 @@ function Hero({
   language,
   theme
 }: {
-  content: PortfolioContent;
+  content: CvContent;
   language: LanguageCode;
   theme: ThemeStyle;
 }) {
@@ -327,7 +327,7 @@ function Hero({
           <p className="mt-6 text-sm leading-6 opacity-70">{copy.hero.availability}</p>
         </div>
 
-        <aside className={cx(theme.heroAside, theme.card)} aria-label="Portfolio highlights">
+        <aside className={cx(theme.heroAside, theme.card)} aria-label="CV highlights">
           <div className="flex justify-end">
             <button
               type="button"
@@ -386,7 +386,7 @@ function ExportActions({
   language,
   theme
 }: {
-  copy: PortfolioContent["locales"][LanguageCode]["exports"];
+  copy: CvContent["locales"][LanguageCode]["exports"];
   language: LanguageCode;
   theme: ThemeStyle;
 }) {
@@ -426,7 +426,7 @@ function About({
   copy,
   theme
 }: {
-  copy: PortfolioContent["locales"][LanguageCode]["sections"]["about"];
+  copy: CvContent["locales"][LanguageCode]["sections"]["about"];
   theme: ThemeStyle;
 }) {
   return (
@@ -451,8 +451,8 @@ function Experience({
   language,
   theme
 }: {
-  content: PortfolioContent;
-  copy: PortfolioContent["locales"][LanguageCode]["sections"]["experience"];
+  content: CvContent;
+  copy: CvContent["locales"][LanguageCode]["sections"]["experience"];
   language: LanguageCode;
   theme: ThemeStyle;
 }) {
@@ -576,8 +576,8 @@ function Skills({
   language,
   theme
 }: {
-  content: PortfolioContent;
-  copy: PortfolioContent["locales"][LanguageCode]["sections"]["skills"];
+  content: CvContent;
+  copy: CvContent["locales"][LanguageCode]["sections"]["skills"];
   language: LanguageCode;
   theme: ThemeStyle;
 }) {
@@ -610,8 +610,8 @@ function Projects({
   language,
   theme
 }: {
-  content: PortfolioContent;
-  copy: PortfolioContent["locales"][LanguageCode]["sections"]["projects"];
+  content: CvContent;
+  copy: CvContent["locales"][LanguageCode]["sections"]["projects"];
   language: LanguageCode;
   theme: ThemeStyle;
 }) {
@@ -667,8 +667,8 @@ function Education({
   language,
   theme
 }: {
-  content: PortfolioContent;
-  copy: PortfolioContent["locales"][LanguageCode]["sections"]["education"];
+  content: CvContent;
+  copy: CvContent["locales"][LanguageCode]["sections"]["education"];
   language: LanguageCode;
   theme: ThemeStyle;
 }) {
@@ -698,8 +698,8 @@ function Contact({
   copy,
   theme
 }: {
-  content: PortfolioContent;
-  copy: PortfolioContent["locales"][LanguageCode]["sections"]["contact"];
+  content: CvContent;
+  copy: CvContent["locales"][LanguageCode]["sections"]["contact"];
   theme: ThemeStyle;
 }) {
   const contactOptions = [
