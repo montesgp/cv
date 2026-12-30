@@ -1,6 +1,6 @@
-import PortfolioShell from "@/components/PortfolioShell";
-import { portfolioContent } from "@/content/portfolio";
+import CvShell from "@/components/CvShell";
+import { cvContent } from "@/content/cv";
 
 export default function Home() {
-  return <PortfolioShell content={portfolioContent} />;
+  return <CvShell content={cvContent} />;
 }

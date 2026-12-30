@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("export UI downloads generated PDF assets directly", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
 
   assert.match(shell, /getCvPdfExports\(language\)/);
   assert.match(shell, /<details\b/);
@@ -21,7 +21,7 @@ test("export UI downloads generated PDF assets directly", async () => {
 });
 
 test("theme selection is a single cycle control across all themes instead of mapped theme buttons", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
 
   assert.doesNotMatch(shell, /content\.themes\.map/);
   assert.match(shell, /setTheme\(/);
@@ -32,7 +32,7 @@ test("theme selection is a single cycle control across all themes instead of map
 
 
 test("navigation header is sticky and sections account for anchor offset", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
 
   assert.match(shell, /<header[\s\S]*sticky top-0 z-40/);
   for (const id of ["about", "experience", "skills", "projects", "education"]) {
@@ -42,7 +42,7 @@ test("navigation header is sticky and sections account for anchor offset", async
 });
 
 test("hero card is flippable with an accessible button and not hover-only", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
 
   assert.match(shell, /const \[isHeroCardFlipped, setIsHeroCardFlipped\] = useState\(false\)/);
   assert.match(shell, /aria-pressed=\{isHeroCardFlipped\}/);
@@ -53,7 +53,7 @@ test("hero card is flippable with an accessible button and not hover-only", asyn
 });
 
 test("experience group cards are flippable with accessible buttons and not hover-only", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
   const experienceGroupCardMatch = shell.match(/function ExperienceGroupCard[\s\S]*?\n}\n\nfunction Skills/);
 
   assert.ok(experienceGroupCardMatch, "ExperienceGroupCard component should be present");
@@ -69,7 +69,7 @@ test("experience group cards are flippable with accessible buttons and not hover
 });
 
 test("download UI is one details-summary control with Modern and ATS subitems", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
   const exportActionsMatch = shell.match(/function ExportActions[\s\S]*?\n}\n\nfunction About/);
 
   assert.ok(exportActionsMatch, "ExportActions component should be present");
@@ -84,7 +84,7 @@ test("download UI is one details-summary control with Modern and ATS subitems", 
 });
 
 test("Modern and ATS download items share consistent styling", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
   const exportActionsMatch = shell.match(/function ExportActions[\s\S]*?\n}\n\nfunction About/);
 
   assert.ok(exportActionsMatch, "ExportActions component should be present");
@@ -98,7 +98,7 @@ test("Modern and ATS download items share consistent styling", async () => {
 });
 
 test("contact footer uses only action links without wrapped profile URLs", async () => {
-  const shell = await readFile(new URL("../src/components/PortfolioShell.tsx", import.meta.url), "utf8");
+  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
   const contactMatch = shell.match(/function Contact[\s\S]*?\n}\n$/);
 
   assert.ok(contactMatch, "Contact component should be present");
@@ -109,8 +109,8 @@ test("contact footer uses only action links without wrapped profile URLs", async
   assert.doesNotMatch(contactSource, /<dl\b/);
   assert.doesNotMatch(contactSource, /content\.profile\.linkedin\}/);
   assert.doesNotMatch(contactSource, /content\.profile\.github\}/);
-  assert.doesNotMatch(contactSource, /copy\.portfolioLabel/);
-  assert.doesNotMatch(contactSource, /content\.profile\.portfolio/);
+  assert.doesNotMatch(contactSource, /copy\.websiteLabel/);
+  assert.doesNotMatch(contactSource, /content\.profile\.website/);
 });
 
 test("export action helper was removed with browser print behavior", async () => {
@@ -125,7 +125,7 @@ test("app icon is a minimal monochrome P mark", async () => {
   const icon = await readFile(new URL("../app/icon.svg", import.meta.url), "utf8");
 
   assert.match(icon, /^<svg\b/);
-  assert.match(icon, /<title>Patricio Montes portfolio icon<\/title>/);
+  assert.match(icon, /<title>Patricio Montes CV icon<\/title>/);
   assert.match(icon, /viewBox="0 0 64 64"/);
   assert.match(icon, /id="mark" fill="#000"/);
   assert.match(icon, /d="M14 52V12H35/);

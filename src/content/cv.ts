@@ -6,7 +6,7 @@ export type ThemeKey = (typeof themeKeys)[number];
 export type LocalizedText = Record<LanguageCode, string>;
 export type LocalizedList = Record<LanguageCode, readonly string[]>;
 
-export const portfolioContent = {
+export const cvContent = {
   profile: {
     name: "Patricio Montes Güemez",
     title: {
@@ -17,7 +17,7 @@ export const portfolioContent = {
     whatsapp: "https://wa.me/5491140518040",
     linkedin: "https://www.linkedin.com/in/patricio-montes-88212448/",
     github: "https://github.com/montesgp",
-    portfolio: "https://montesgp.github.io/portfolio/"
+    website: "https://montesgp.github.io/cv/"
   },
   languages: [
     {
@@ -71,7 +71,7 @@ export const portfolioContent = {
       exports: {
         modernPdfLabel: "Download Modern PDF CV",
         atsPdfLabel: "Download ATS PDF CV",
-        pdfHint: "Both files are generated with PDFKit and served as static portfolio assets.",
+        pdfHint: "Both files are generated with PDFKit and served as static online CV assets.",
         downloadsLabel: "Download CV PDFs"
       },
       hero: {
@@ -107,7 +107,7 @@ I stay continuously up to date with technology with the aim of transforming busi
         },
         {
           value: "EN / ES",
-          label: "portfolio languages",
+          label: "CV languages",
           detail: "Content is available in English and Spanish without server-only features."
         }
       ],
@@ -116,7 +116,7 @@ I stay continuously up to date with technology with the aim of transforming busi
           eyebrow: "Profile",
           title: "A delivery-focused developer who connects business process, backend architecture, and team execution.",
           intro: "Patricio Montes Güemez is a Software Engineer with verified experience in .NET, Java, TypeScript, Python, Node, databases, cloud platforms, and integrations.",
-          details: ["Recent work includes RESTful APIs for real-time fleet control, an AI multi-agent ecosystem with local memory and TDD plus SDD harnesses, microservice boilerplates, cloud deployments, API Gateway architecture, and administrative support tooling.", "This public portfolio intentionally uses only verified professional facts and omits sensitive personal data that is not appropriate for a static public site."]
+          details: ["Recent work includes RESTful APIs for real-time fleet control, an AI multi-agent ecosystem with local memory and TDD plus SDD harnesses, microservice boilerplates, cloud deployments, API Gateway architecture, and administrative support tooling.", "This public online CV intentionally uses only verified professional facts and omits sensitive personal data that is not appropriate for a static public site."]
         },
         experience: {
           eyebrow: "Experience",
@@ -149,12 +149,12 @@ I stay continuously up to date with technology with the aim of transforming busi
           emailLabel: "Email Patricio",
           linkedinLabel: "Open LinkedIn profile",
           githubLabel: "Open GitHub profile",
-          portfolioLabel: "Visit portfolio",
+          websiteLabel: "Visit online CV",
           whatsappDescription: "Best for quick coordination.",
           emailDescription: "Best for project context and attachments.",
           linkedinDescription: "Best for professional networking.",
           githubDescription: "Projects and professional networks in one place.",
-          portfolioDescription: "Explore the complete portfolio.",
+          websiteDescription: "Explore the complete online CV.",
           copyEmailLabel: "Email"
         }
       }
@@ -176,7 +176,7 @@ I stay continuously up to date with technology with the aim of transforming busi
       exports: {
         modernPdfLabel: "Descargar CV PDF moderno",
         atsPdfLabel: "Descargar CV PDF ATS",
-        pdfHint: "Ambos archivos se generan con PDFKit y se sirven como assets estáticos del portfolio.",
+        pdfHint: "Ambos archivos se generan con PDFKit y se sirven como assets estáticos del CV online.",
         downloadsLabel: "Descargar CVs PDF"
       },
       hero: {
@@ -212,7 +212,7 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
         },
         {
           value: "EN / ES",
-          label: "idiomas del portfolio",
+          label: "idiomas del CV",
           detail: "El contenido está disponible en inglés y español sin depender de funciones de servidor."
         }
       ],
@@ -221,7 +221,7 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
           eyebrow: "Perfil",
           title: "Un desarrollador enfocado en entrega que conecta procesos de negocio, arquitectura backend y ejecución de equipo.",
           intro: "Patricio Montes Güemez es Ingeniero de Software con experiencia verificada en .NET, Java, TypeScript, Python, Node, bases de datos, plataformas cloud e integraciones.",
-          details: ["Su trabajo reciente incluye APIs RESTful para control de flota en tiempo real, un ecosistema multiagente con IA, memoria local y arneses TDD más SDD, boilerplates de microservicios, despliegues cloud, arquitectura de API Gateway y herramientas administrativas de soporte.", "El portfolio público usa únicamente datos profesionales verificados y omite información personal sensible que no corresponde publicar en un sitio estático."]
+          details: ["Su trabajo reciente incluye APIs RESTful para control de flota en tiempo real, un ecosistema multiagente con IA, memoria local y arneses TDD más SDD, boilerplates de microservicios, despliegues cloud, arquitectura de API Gateway y herramientas administrativas de soporte.", "El CV online público usa únicamente datos profesionales verificados y omite información personal sensible que no corresponde publicar en un sitio estático."]
         },
         experience: {
           eyebrow: "Experiencia",
@@ -254,12 +254,12 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
           emailLabel: "Enviar email a Patricio",
           linkedinLabel: "Abrir perfil de LinkedIn",
           githubLabel: "Abrir perfil de GitHub",
-          portfolioLabel: "Visitar portfolio",
+          websiteLabel: "Ver CV online",
           whatsappDescription: "Ideal para coordinación rápida.",
           emailDescription: "Ideal para contexto de proyecto y adjuntos.",
           linkedinDescription: "Ideal para networking profesional.",
           githubDescription: "Proyectos y redes profesionales en un solo lugar.",
-          portfolioDescription: "Explorá el portfolio completo.",
+          websiteDescription: "Explorá el CV online completo.",
           copyEmailLabel: "Email"
         }
       }
@@ -692,4 +692,4 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
   ]
 } as const;
 
-export type PortfolioContent = typeof portfolioContent;
+export type CvContent = typeof cvContent;

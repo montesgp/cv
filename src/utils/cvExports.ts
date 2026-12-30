@@ -1,4 +1,4 @@
-import type { LanguageCode } from "@/content/portfolio";
+import type { LanguageCode } from "@/content/cv";
 
 export const cvPdfVariants = ["modern", "ats"] as const;
 export const cvPdfExportLanguages = ["en", "es"] as const;

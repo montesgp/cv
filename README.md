@@ -1,6 +1,6 @@
-# Patricio Montes Güemez Portfolio
+# Patricio Montes Güemez Online CV
 
-Static bilingual portfolio built with Next.js App Router, TypeScript, and Tailwind CSS v4.
+Static bilingual online CV built with Next.js App Router, TypeScript, and Tailwind CSS v4.
 It is designed for GitHub Pages-style static hosting and exports to `out/`.
 
 ## Quick path
@@ -27,7 +27,7 @@ It is designed for GitHub Pages-style static hosting and exports to `out/`.
 | Styling | Tailwind CSS v4 through `@tailwindcss/postcss` and `@import "tailwindcss"`. |
 | Languages | Client-side ES/EN selector; no server-only locale routing. |
 | Themes | Client-side two-theme toggle with an accessible button control. |
-| Content source | Verified CV facts are curated in `src/content/portfolio.ts`. |
+| Content source | Verified CV facts are curated in `src/content/cv.ts`. |
 | Privacy | DNI, CUIL, birth date, home address, and phone numbers are intentionally omitted. |
 | Output | `next build` emits static files into `out/`. |
 
@@ -37,7 +37,7 @@ Pushes to `main` and manual runs of `.github/workflows/pages.yml` verify and dep
 The workflow builds once with the project-site base path:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/portfolio npm run build
+NEXT_PUBLIC_BASE_PATH=/cv npm run build
 ```
 
 It also adds `out/.nojekyll` so Next.js `_next` assets are served correctly.

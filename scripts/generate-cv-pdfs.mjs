@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { finished } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import PDFDocument from "pdfkit";
-import { portfolioContent } from "../src/content/portfolio.ts";
+import { cvContent } from "../src/content/cv.ts";
 import { cvPdfExportLanguages, getCvPdfExports } from "../src/utils/cvExports.ts";
 
 const rootDirectory = dirname(fileURLToPath(new URL("../package.json", import.meta.url)));
@@ -58,10 +58,10 @@ function localize(value, language) {
 
 function publicContactLines() {
   return [
-    portfolioContent.profile.email,
-    `WhatsApp: ${portfolioContent.profile.whatsapp}`,
-    portfolioContent.profile.linkedin,
-    portfolioContent.profile.github
+    cvContent.profile.email,
+    `WhatsApp: ${cvContent.profile.whatsapp}`,
+    cvContent.profile.linkedin,
+    cvContent.profile.github
   ];
 }
 
@@ -76,7 +76,7 @@ function addModernPdfContactLines(doc) {
   doc.fontSize(8.5).fillColor("#93C5FD").text(github, 365, 86, {
     width: 180,
     align: "right",
-    link: portfolioContent.profile.github,
+    link: cvContent.profile.github,
     underline: true
   });
 }
@@ -86,7 +86,7 @@ function addAtsPdfContactLines(doc) {
 
   doc.fontSize(9).text(`${email} | ${whatsapp} | ${linkedin} | `, { width: 500, continued: true });
   doc.fillColor("#0000EE").text(github, {
-    link: portfolioContent.profile.github,
+    link: cvContent.profile.github,
     underline: true
   });
   doc.fillColor("#000000");
@@ -232,8 +232,8 @@ async function writePdf(outputPath, render, title) {
     compress: false,
     info: {
       Title: title,
-      Author: portfolioContent.profile.name,
-      Subject: "Public portfolio CV export"
+      Author: cvContent.profile.name,
+      Subject: "Public online CV export"
     }
   });
   const output = createWriteStream(outputPath);
@@ -246,14 +246,14 @@ async function writePdf(outputPath, render, title) {
 }
 
 function renderModernCv(doc, language) {
-  const copy = portfolioContent.locales[language];
+  const copy = cvContent.locales[language];
   const labels = sectionLabels[language];
 
   doc.rect(0, 0, doc.page.width, 145).fill("#111827");
-  doc.fillColor("#F8FAFC").font("Helvetica-Bold").fontSize(25).text(portfolioContent.profile.name, 48, 42, {
+  doc.fillColor("#F8FAFC").font("Helvetica-Bold").fontSize(25).text(cvContent.profile.name, 48, 42, {
     width: 330
   });
-  doc.font("Helvetica").fontSize(12).fillColor("#CBD5E1").text(localize(portfolioContent.profile.title, language), 48, 76);
+  doc.font("Helvetica").fontSize(12).fillColor("#CBD5E1").text(localize(cvContent.profile.title, language), 48, 76);
   addModernPdfContactLines(doc);
 
   doc.x = 48;
@@ -264,13 +264,13 @@ function renderModernCv(doc, language) {
   });
 
   addSectionTitle(doc, labels.coreSkills, "#0F172A");
-  const skills = portfolioContent.skills
+  const skills = cvContent.skills
     .map((group) => `${localize(group.name, language)}: ${group.items.join(", ")}`)
     .join("  •  ");
   doc.font("Helvetica").fontSize(9.2).fillColor("#334155").text(skills, { width: 500, lineGap: 2 });
 
   addSectionTitle(doc, labels.experience, "#0F172A");
-  for (const group of groupExperience(portfolioContent.experience)) {
+  for (const group of groupExperience(cvContent.experience)) {
     ensureSpace(doc, group.grouped ? 46 + group.items.length * 76 : 92);
 
     if (group.grouped && group.items.length > 1) {
@@ -298,7 +298,7 @@ function renderModernCv(doc, language) {
   }
 
   addSectionTitle(doc, labels.selectedProjects, "#0F172A");
-  for (const project of portfolioContent.projects) {
+  for (const project of cvContent.projects) {
     ensureSpace(doc, 94);
     doc.font("Helvetica-Bold").fontSize(10).fillColor("#111827").text(`${project.name} | ${localize(project.context, language)}`);
     doc.font("Helvetica").fontSize(8.7).fillColor("#334155").text(localize(project.description, language), { width: 500, lineGap: 1.5 });
@@ -307,7 +307,7 @@ function renderModernCv(doc, language) {
   }
 
   addSectionTitle(doc, labels.educationTraining, "#0F172A");
-  for (const item of portfolioContent.education.slice(0, 5)) {
+  for (const item of cvContent.education.slice(0, 5)) {
     ensureSpace(doc, 55);
     doc.font("Helvetica-Bold").fontSize(9).fillColor("#111827").text(localize(item.name, language), { continued: true });
     const details = localize(item.details, language);
@@ -317,11 +317,11 @@ function renderModernCv(doc, language) {
 }
 
 function renderAtsCv(doc, language) {
-  const copy = portfolioContent.locales[language];
+  const copy = cvContent.locales[language];
   const labels = sectionLabels[language];
 
-  doc.font("Helvetica-Bold").fontSize(18).fillColor("#000000").text(portfolioContent.profile.name);
-  doc.font("Helvetica").fontSize(10).text(localize(portfolioContent.profile.title, language));
+  doc.font("Helvetica-Bold").fontSize(18).fillColor("#000000").text(cvContent.profile.name);
+  doc.font("Helvetica").fontSize(10).text(localize(cvContent.profile.title, language));
   doc.moveDown(0.35);
   addAtsPdfContactLines(doc);
 
@@ -329,13 +329,13 @@ function renderAtsCv(doc, language) {
   doc.font("Helvetica").fontSize(10).fillColor("#000000").text(copy.hero.subtitle, { width: 500, lineGap: 2 });
 
   addSectionTitle(doc, labels.skills, "#000000");
-  for (const group of portfolioContent.skills) {
+  for (const group of cvContent.skills) {
     doc.font("Helvetica-Bold").fontSize(9.5).text(`${localize(group.name, language)}: `, { continued: true });
     doc.font("Helvetica").fontSize(9.5).text(group.items.join(", "), { width: 500 });
   }
 
   addSectionTitle(doc, labels.professionalExperience, "#000000");
-  for (const group of groupExperience(portfolioContent.experience)) {
+  for (const group of groupExperience(cvContent.experience)) {
     ensureSpace(doc, group.grouped ? 42 + group.items.length * 78 : 85);
 
     if (group.grouped && group.items.length > 1) {
@@ -360,7 +360,7 @@ function renderAtsCv(doc, language) {
   }
 
   addSectionTitle(doc, labels.projects, "#000000");
-  for (const project of portfolioContent.projects) {
+  for (const project of cvContent.projects) {
     ensureSpace(doc, 84);
     doc.font("Helvetica-Bold").fontSize(9.5).fillColor("#000000").text(`${project.name} | ${localize(project.context, language)}`);
     doc.font("Helvetica").fontSize(8.7).fillColor("#000000").text(localize(project.description, language), {
@@ -372,7 +372,7 @@ function renderAtsCv(doc, language) {
   }
 
   addSectionTitle(doc, labels.education, "#000000");
-  for (const item of portfolioContent.education) {
+  for (const item of cvContent.education) {
     ensureSpace(doc, 36);
     doc.font("Helvetica-Bold").fontSize(9).text(`${localize(item.name, language)} | ${item.institution}`);
     const details = localize(item.details, language);
