@@ -275,25 +275,27 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
       },
       highlights: {
         en: [
-          "Independent stage working solo for several clients, taking full ownership of each product from analysis and architecture through development, testing, deployment, and operation; every product listed remains in production.",
-          "Delivered Vaca Verde, Taller MotoGarage, Black Roasters, and Circuito Arre de Pádel for clients, and published Receipt Risk Detector, Orbitbar, and Mini Browser as open-source products for the community.",
+          "Independent stage working solo for several clients, taking full ownership of each product from analysis and architecture through development, testing, deployment, and operation; all client products remain in production.",
+          "Delivered Vaca Verde, Taller MotoGarage, Black Roasters, and Circuito Arrecifeño de Pádel for clients, built Social Studio as a technology experiment, and published Receipt Risk Detector, Orbitbar, and Mini Browser as open-source products for the community.",
           "Vaca Verde: commerce platform for a meat distributor with a .NET 10 cloud API, a React back office, and an offline-first WPF point of sale backed by local SQLite and bidirectional outbox/inbox synchronization with PostgreSQL, plus ARCA electronic invoicing and scale integration.",
           "Taller MotoGarage: site, shop, and verifiable prize-draw campaigns on a multi-tenant SvelteKit and Fastify platform with PostgreSQL row-level security, server-sent events, and Mercado Pago Checkout Pro.",
           "Black Roasters: Tienda Nube storefront redesign built on a fork of the Ipanema theme, with custom sections and motion, JSON-LD structured data, and Open Graph for SEO.",
-          "Circuito Arre de Pádel: tournament, player, ranking, and news management on React and Supabase (PostgreSQL, Edge Functions, CI-applied migrations), with WhatsApp notifications.",
+          "Circuito Arrecifeño de Pádel: tournament, player, ranking, and news management on React and Supabase (PostgreSQL, Edge Functions, CI-applied migrations), with WhatsApp notifications.",
+          "Social Studio (experiment): social-content platform with a Next.js front end and a hexagonal .NET 10 back end that analyzes accounts through Apify and generates images on a local GPU with ComfyUI instead of pay-per-use image APIs.",
           "Open source: Receipt Risk Detector (FastAPI, local OCR, C2PA), Orbitbar (Tauri 2 and Rust desktop bar for AI coding-agent token usage), and Mini Browser (Rust and CEF Chromium browser for screen sharing)."
         ],
         es: [
-          "Etapa independiente trabajando solo para distintos clientes, con responsabilidad completa sobre cada producto: análisis, arquitectura, desarrollo, pruebas, despliegue y operación; todos los productos listados siguen en producción.",
-          "Entregó Vaca Verde, Taller MotoGarage, Black Roasters y Circuito Arre de Pádel para clientes, y publicó Receipt Risk Detector, Orbitbar y Mini Browser como productos open source para la comunidad.",
+          "Etapa independiente trabajando solo para distintos clientes, con responsabilidad completa sobre cada producto: análisis, arquitectura, desarrollo, pruebas, despliegue y operación; todos los productos de clientes siguen en producción.",
+          "Entregó Vaca Verde, Taller MotoGarage, Black Roasters y Circuito Arrecifeño de Pádel para clientes, construyó Social Studio como experimento tecnológico y publicó Receipt Risk Detector, Orbitbar y Mini Browser como productos open source para la comunidad.",
           "Vaca Verde: plataforma comercial para una distribuidora de carnes con API cloud en .NET 10, backoffice en React y un punto de venta WPF offline-first con SQLite local y sincronización bidireccional outbox/inbox con PostgreSQL, más facturación electrónica ARCA e integración con balanzas.",
           "Taller MotoGarage: sitio, tienda y campañas con sorteos verificables sobre una plataforma multi-tenant en SvelteKit y Fastify, con seguridad a nivel de fila en PostgreSQL, server-sent events y Mercado Pago Checkout Pro.",
           "Black Roasters: rediseño de una tienda Tienda Nube a partir de un fork del tema Ipanema, con secciones y animaciones propias, datos estructurados JSON-LD y Open Graph para SEO.",
-          "Circuito Arre de Pádel: gestión de torneos, jugadores, rankings y noticias sobre React y Supabase (PostgreSQL, Edge Functions, migraciones aplicadas por CI), con notificaciones por WhatsApp.",
+          "Circuito Arrecifeño de Pádel: gestión de torneos, jugadores, rankings y noticias sobre React y Supabase (PostgreSQL, Edge Functions, migraciones aplicadas por CI), con notificaciones por WhatsApp.",
+          "Social Studio (experimento): plataforma de contenido para redes con frontend en Next.js y backend hexagonal en .NET 10 que analiza cuentas mediante Apify y genera imágenes en una GPU local con ComfyUI en lugar de APIs de imágenes pagas por uso.",
           "Open source: Receipt Risk Detector (FastAPI, OCR local, C2PA), Orbitbar (barra de escritorio en Tauri 2 y Rust para el consumo de tokens de agentes de IA) y Mini Browser (navegador en Rust y CEF Chromium para compartir pantalla)."
         ]
       },
-      tech: [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "SvelteKit", "Fastify", "Supabase", "Tienda Nube", "Python", "FastAPI", "Rust", "Tauri 2", "Railway", "Cloudflare", "CI/CD"]
+      tech: [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "Next.js", "SvelteKit", "Fastify", "Supabase", "Tienda Nube", "Python", "FastAPI", "ComfyUI", "Rust", "Tauri 2", "Railway", "Cloudflare", "CI/CD"]
     },
     {
       company: "Urbetrack",
@@ -541,7 +543,12 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
         es: "Sitio, tienda y plataforma de campañas para un taller de motos: venta de participaciones con Mercado Pago Checkout Pro y webhooks firmados, sorteos verificables con página pública de transparencia y backoffice, sobre una plataforma multi-tenant con seguridad a nivel de fila en PostgreSQL y server-sent events."
       },
       tech: ["SvelteKit", "Svelte 5", "Fastify", "Drizzle", "PostgreSQL", "Row-level security", "SSE", "Mercado Pago", "Docker", "Railway"],
-      link: "https://tallermotogarage.com.ar/"
+      link: "https://tallermotogarage.com.ar/",
+      linkLabel: {
+        en: "Visit live site",
+        es: "Ver sitio en producción"
+      },
+      sourceLink: "https://github.com/montesgp/sortea"
     },
     {
       name: "Black Roasters",
@@ -557,7 +564,7 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
       link: "https://www.blackroasters.com/"
     },
     {
-      name: "Circuito Arre de Pádel",
+      name: "Circuito Arrecifeño de Pádel",
       context: {
         en: "Freelance — client product in production",
         es: "Freelance — producto de cliente en producción"
@@ -570,6 +577,20 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
       link: "https://circuitoarredepadel.com/"
     },
     {
+      name: "Social Studio",
+      context: {
+        en: "Freelance — technology experiment — 2026",
+        es: "Freelance — experimento tecnológico — 2026"
+      },
+      description: {
+        en: "Content-operations platform for agencies and community managers: it analyzes reference accounts through Apify actors (engagement, posting cadence, content mix, and visual identity) and produces carousels, stories, and reel scripts. Images are generated on a local GPU with ComfyUI (Stable Diffusion with IP-Adapter style conditioning) instead of pay-per-use image APIs, layouts are rendered with Playwright Chromium, and copy uses interchangeable LLM providers.",
+        es: "Plataforma de operación de contenido para agencias y community managers: analiza cuentas de referencia mediante actores de Apify (engagement, frecuencia de publicación, mix de contenido e identidad visual) y produce carruseles, historias y guiones de reels. Las imágenes se generan en una GPU local con ComfyUI (Stable Diffusion con condicionamiento de estilo IP-Adapter) en lugar de APIs de imágenes pagas por uso, el diseño se renderiza con Playwright Chromium y los textos usan proveedores de LLM intercambiables."
+      },
+      tech: ["Next.js", "React", "TypeScript", ".NET 10", ".NET Aspire", "EF Core", "PostgreSQL", "ComfyUI", "Stable Diffusion", "Playwright", "Apify", "xUnit"],
+      link: "",
+      sourceLink: "https://github.com/montesgp/social-studio"
+    },
+    {
       name: "Receipt Risk Detector",
       context: {
         en: "Open-source POC — 2026",
@@ -579,8 +600,8 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
         en: "Open-source POC that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis; it does not certify payment or authenticity.",
         es: "POC open source que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual; no certifica el pago ni la autenticidad."
       },
-      tech: ["Python", "FastAPI", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"],
-      link: "https://receipt-risk-detector-web-production.up.railway.app/",
+      tech: ["Python", "FastAPI", "PyTorch", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"],
+      link: "https://montesgp.github.io/receipt-risk-detector/",
       sourceLink: "https://github.com/montesgp/receipt-risk-detector"
     },
     {

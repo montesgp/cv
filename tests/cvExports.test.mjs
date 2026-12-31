@@ -119,16 +119,16 @@ test("generated Modern and ATS PDFs include localized Receipt Risk Detector cont
       assert.match(pdfText, /Receipt Risk Detector/);
       assert.match(pdfText, new RegExp(receiptRiskDetector.context[language].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
       assert.match(pdfText, new RegExp(receiptRiskDetector.description[language].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-      assert.match(pdfText, /https:\/\/receipt-risk-detector-web-production\.up\.railway\.app\//);
+      assert.match(pdfText, /https:\/\/montesgp\.github\.io\/receipt-risk-detector\//);
       assert.match(pdfText, /https:\/\/github\.com\/montesgp\/receipt-risk-detector/);
-      assert.match(rawPdf, /\/URI \(https:\/\/receipt-risk-detector-web-production\.up\.railway\.app\//);
+      assert.match(rawPdf, /\/URI \(https:\/\/montesgp\.github\.io\/receipt-risk-detector\//);
       assert.match(rawPdf, /\/URI \(https:\/\/github\.com\/montesgp\/receipt-risk-detector\)/);
 
       if (language === "en") {
-        assert.match(pdfText, /Demo: https:\/\/receipt-risk-detector-web-production\.up\.railway\.app\//);
+        assert.match(pdfText, /Demo: https:\/\/montesgp\.github\.io\/receipt-risk-detector\//);
         assert.match(pdfText, /Source code: https:\/\/github\.com\/montesgp\/receipt-risk-detector/);
       } else {
-        assert.match(pdfText, /Demo: https:\/\/receipt-risk-detector-web-production\.up\.railway\.app\//);
+        assert.match(pdfText, /Demo: https:\/\/montesgp\.github\.io\/receipt-risk-detector\//);
         assert.match(pdfText, /Código fuente: https:\/\/github\.com\/montesgp\/receipt-risk-detector/);
       }
     }

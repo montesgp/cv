@@ -331,7 +331,7 @@ test("added skills and verified public projects are present", () => {
 
   const circuit = cvContent.projects.find((project) => project.link === "https://circuitoarredepadel.com/");
   assert.ok(circuit, "missing sports circuit project");
-  assert.equal(circuit.name, "Circuito Arre de Pádel");
+  assert.equal(circuit.name, "Circuito Arrecifeño de Pádel");
   assert.match(circuit.description.en, /tournaments/i);
   assert.match(circuit.description.es, /torneos/i);
 
@@ -474,7 +474,7 @@ test("Receipt Risk Detector is the newest shipped project with localized demo an
     en: "Open-source POC that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis; it does not certify payment or authenticity.",
     es: "POC open source que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual; no certifica el pago ni la autenticidad."
   });
-  assert.equal(receiptRiskDetector.link, "https://receipt-risk-detector-web-production.up.railway.app/");
+  assert.equal(receiptRiskDetector.link, "https://montesgp.github.io/receipt-risk-detector/");
   assert.equal(receiptRiskDetector.sourceLink, "https://github.com/montesgp/receipt-risk-detector");
 
   assert.equal(cvContent.locales.en.sections.projects.demoLinkLabel, "Open demo");
@@ -492,6 +492,7 @@ const freelanceProducts = [
   {
     name: "Taller MotoGarage",
     link: "https://tallermotogarage.com.ar/",
+    sourceLink: "https://github.com/montesgp/sortea",
     tech: ["SvelteKit", "Svelte 5", "Fastify", "Drizzle", "PostgreSQL", "Row-level security", "SSE", "Mercado Pago", "Docker", "Railway"]
   },
   {
@@ -500,15 +501,21 @@ const freelanceProducts = [
     tech: ["Tienda Nube", "Twig", "CSS", "JavaScript", "JSON-LD", "Open Graph", "SEO"]
   },
   {
-    name: "Circuito Arre de Pádel",
+    name: "Circuito Arrecifeño de Pádel",
     link: "https://circuitoarredepadel.com/",
     tech: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Edge Functions", "WhatsApp", "Resend", "PostHog", "Cloudflare"]
   },
   {
+    name: "Social Studio",
+    link: "",
+    sourceLink: "https://github.com/montesgp/social-studio",
+    tech: ["Next.js", "React", "TypeScript", ".NET 10", ".NET Aspire", "EF Core", "PostgreSQL", "ComfyUI", "Stable Diffusion", "Playwright", "Apify", "xUnit"]
+  },
+  {
     name: "Receipt Risk Detector",
-    link: "https://receipt-risk-detector-web-production.up.railway.app/",
+    link: "https://montesgp.github.io/receipt-risk-detector/",
     sourceLink: "https://github.com/montesgp/receipt-risk-detector",
-    tech: ["Python", "FastAPI", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"]
+    tech: ["Python", "FastAPI", "PyTorch", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"]
   },
   {
     name: "Orbitbar",
@@ -544,7 +551,8 @@ test("freelance stage groups the independent work since leaving Urbetrack withou
     assert.doesNotMatch(highlights, /real[- ]time|tiempo real/i, "Vaca Verde sync must not be described as real time");
   }
 
-  for (const tech of [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "SvelteKit", "Fastify", "Supabase", "Tienda Nube", "Python", "Rust", "Tauri 2", "Railway", "CI/CD"]) {
+  assert.match(freelance.highlights.en[0], /client products remain in production/);
+  for (const tech of [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "Next.js", "SvelteKit", "Fastify", "Supabase", "Tienda Nube", "Python", "Rust", "Tauri 2", "ComfyUI", "Railway", "CI/CD"]) {
     assert.ok(freelance.tech.includes(tech), `freelance tech must include ${tech}`);
   }
 });
@@ -568,10 +576,24 @@ test("freelance client products lead the project list, followed by own open-sour
       es: "Freelance — producto de cliente en producción"
     });
   }
-  for (const project of cvContent.projects.slice(5, 7)) {
+  assert.deepEqual(cvContent.projects[4].context, {
+    en: "Freelance — technology experiment — 2026",
+    es: "Freelance — experimento tecnológico — 2026"
+  });
+  const socialStudio = cvContent.projects[4];
+  assert.match(socialStudio.description.en, /local GPU/);
+  assert.match(socialStudio.description.en, /Apify/);
+  assert.match(socialStudio.description.es, /GPU local/);
+  assert.doesNotMatch(JSON.stringify(socialStudio), /\bvideo generation\b|genera(ción de)? video/i, "Social Studio does not generate video");
+
+  for (const project of cvContent.projects.slice(6, 8)) {
     assert.deepEqual(project.context, { en: "Open-source product — 2026", es: "Producto open source — 2026" });
     assert.deepEqual(project.linkLabel, { en: "Visit product page", es: "Ver página del producto" });
   }
+
+  assert.deepEqual(cvContent.projects[1].linkLabel, { en: "Visit live site", es: "Ver sitio en producción" });
+  assert.doesNotMatch(JSON.stringify(cvContent), /Arre de Pádel/);
+  assert.doesNotMatch(JSON.stringify(cvContent), /up\.railway\.app/, "demo links must go through the GitHub Pages redirect");
 
   const vacaVerde = cvContent.projects[0];
   assert.match(vacaVerde.description.en, /offline/);
@@ -608,5 +630,6 @@ test("CV shell renders project stacks, project link labels, and hides the refere
   }
   assert.ok(projectsSection.split("Ver página del producto").length - 1 === 2, "Orbitbar and Mini Browser use the product page label");
   assert.ok(projectsSection.split("Abrir demo").length - 1 === 1, "Receipt Risk Detector keeps the demo label");
-  assert.ok(projectsSection.split("Abrir enlace verificado").length - 1 >= 6, "client products and older projects keep the verified link label");
+  assert.ok(projectsSection.split("Ver sitio en producción").length - 1 === 1, "Taller MotoGarage links its live site next to the Sortea source");
+  assert.ok(projectsSection.split("Abrir enlace verificado").length - 1 >= 5, "other client products and older projects keep the verified link label");
 });
