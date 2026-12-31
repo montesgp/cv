@@ -267,6 +267,35 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
   },
   experience: [
     {
+      company: "Freelance",
+      role: "Full Stack Software Engineer",
+      period: {
+        en: "May 2026 — Present",
+        es: "Mayo 2026 — Actualidad"
+      },
+      highlights: {
+        en: [
+          "Independent stage working solo for several clients, taking full ownership of each product from analysis and architecture through development, testing, deployment, and operation; every product listed remains in production.",
+          "Delivered Vaca Verde, Taller MotoGarage, Black Roasters, and Circuito Arre de Pádel for clients, and published Receipt Risk Detector, Orbitbar, and Mini Browser as open-source products for the community.",
+          "Vaca Verde: commerce platform for a meat distributor with a .NET 10 cloud API, a React back office, and an offline-first WPF point of sale backed by local SQLite and bidirectional outbox/inbox synchronization with PostgreSQL, plus ARCA electronic invoicing and scale integration.",
+          "Taller MotoGarage: site, shop, and verifiable prize-draw campaigns on a multi-tenant SvelteKit and Fastify platform with PostgreSQL row-level security, server-sent events, and Mercado Pago Checkout Pro.",
+          "Black Roasters: Tienda Nube storefront redesign built on a fork of the Ipanema theme, with custom sections and motion, JSON-LD structured data, and Open Graph for SEO.",
+          "Circuito Arre de Pádel: tournament, player, ranking, and news management on React and Supabase (PostgreSQL, Edge Functions, CI-applied migrations), with WhatsApp notifications.",
+          "Open source: Receipt Risk Detector (FastAPI, local OCR, C2PA), Orbitbar (Tauri 2 and Rust desktop bar for AI coding-agent token usage), and Mini Browser (Rust and CEF Chromium browser for screen sharing)."
+        ],
+        es: [
+          "Etapa independiente trabajando solo para distintos clientes, con responsabilidad completa sobre cada producto: análisis, arquitectura, desarrollo, pruebas, despliegue y operación; todos los productos listados siguen en producción.",
+          "Entregó Vaca Verde, Taller MotoGarage, Black Roasters y Circuito Arre de Pádel para clientes, y publicó Receipt Risk Detector, Orbitbar y Mini Browser como productos open source para la comunidad.",
+          "Vaca Verde: plataforma comercial para una distribuidora de carnes con API cloud en .NET 10, backoffice en React y un punto de venta WPF offline-first con SQLite local y sincronización bidireccional outbox/inbox con PostgreSQL, más facturación electrónica ARCA e integración con balanzas.",
+          "Taller MotoGarage: sitio, tienda y campañas con sorteos verificables sobre una plataforma multi-tenant en SvelteKit y Fastify, con seguridad a nivel de fila en PostgreSQL, server-sent events y Mercado Pago Checkout Pro.",
+          "Black Roasters: rediseño de una tienda Tienda Nube a partir de un fork del tema Ipanema, con secciones y animaciones propias, datos estructurados JSON-LD y Open Graph para SEO.",
+          "Circuito Arre de Pádel: gestión de torneos, jugadores, rankings y noticias sobre React y Supabase (PostgreSQL, Edge Functions, migraciones aplicadas por CI), con notificaciones por WhatsApp.",
+          "Open source: Receipt Risk Detector (FastAPI, OCR local, C2PA), Orbitbar (barra de escritorio en Tauri 2 y Rust para el consumo de tokens de agentes de IA) y Mini Browser (navegador en Rust y CEF Chromium para compartir pantalla)."
+        ]
+      },
+      tech: [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "SvelteKit", "Fastify", "Supabase", "Tienda Nube", "Python", "FastAPI", "Rust", "Tauri 2", "Railway", "Cloudflare", "CI/CD"]
+    },
+    {
       company: "Urbetrack",
       role: "Sr .Net Developer",
       period: {
@@ -489,6 +518,58 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
   ],
   projects: [
     {
+      name: "Vaca Verde",
+      context: {
+        en: "Freelance — client product in production",
+        es: "Freelance — producto de cliente en producción"
+      },
+      description: {
+        en: "Commerce platform for a meat distributor: a Windows point of sale that keeps selling offline on local SQLite and synchronizes bidirectionally with the cloud through an outbox/inbox pattern after each sale and on a periodic schedule, plus inventory, orders, delivery, a back office, ARCA electronic invoicing, and scale integration.",
+        es: "Plataforma comercial para una distribuidora de carnes: un punto de venta Windows que sigue vendiendo sin conexión sobre SQLite local y sincroniza en forma bidireccional con la nube mediante un patrón outbox/inbox después de cada venta y en forma periódica, más inventario, pedidos, reparto, backoffice, facturación electrónica ARCA e integración con balanzas."
+      },
+      tech: [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "Vite", "Tailwind CSS", "ARCA", "Railway", "Playwright"],
+      link: "https://vaca-verde.com.ar/"
+    },
+    {
+      name: "Taller MotoGarage",
+      context: {
+        en: "Freelance — client product in production",
+        es: "Freelance — producto de cliente en producción"
+      },
+      description: {
+        en: "Site, shop, and campaign platform for a motorcycle workshop: participation sales through Mercado Pago Checkout Pro with signed webhooks, verifiable prize draws with a public transparency page, and a back office, on a multi-tenant platform with PostgreSQL row-level security and server-sent events.",
+        es: "Sitio, tienda y plataforma de campañas para un taller de motos: venta de participaciones con Mercado Pago Checkout Pro y webhooks firmados, sorteos verificables con página pública de transparencia y backoffice, sobre una plataforma multi-tenant con seguridad a nivel de fila en PostgreSQL y server-sent events."
+      },
+      tech: ["SvelteKit", "Svelte 5", "Fastify", "Drizzle", "PostgreSQL", "Row-level security", "SSE", "Mercado Pago", "Docker", "Railway"],
+      link: "https://tallermotogarage.com.ar/"
+    },
+    {
+      name: "Black Roasters",
+      context: {
+        en: "Freelance — client product in production",
+        es: "Freelance — producto de cliente en producción"
+      },
+      description: {
+        en: "Tienda Nube storefront redesign built on a fork of the Ipanema theme, with custom sections and motion, plus SEO work: JSON-LD structured data for breadcrumbs, stores, and courses, Open Graph on dedicated pages, and page and category copy.",
+        es: "Rediseño de una tienda Tienda Nube a partir de un fork del tema Ipanema, con secciones y animaciones propias, más trabajo de SEO: datos estructurados JSON-LD para breadcrumbs, locales y cursos, Open Graph en páginas dedicadas y textos de páginas y categorías."
+      },
+      tech: ["Tienda Nube", "Twig", "CSS", "JavaScript", "JSON-LD", "Open Graph", "SEO"],
+      link: "https://www.blackroasters.com/"
+    },
+    {
+      name: "Circuito Arre de Pádel",
+      context: {
+        en: "Freelance — client product in production",
+        es: "Freelance — producto de cliente en producción"
+      },
+      description: {
+        en: "Centralized, fully responsive platform for managing a padel circuit: tournaments, players, news, rankings, and related operations, with WhatsApp notifications and transactional email.",
+        es: "Plataforma centralizada y completamente responsive para gestionar un circuito de pádel: torneos, jugadores, noticias, rankings y operaciones relacionadas, con notificaciones por WhatsApp y email transaccional."
+      },
+      tech: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Edge Functions", "WhatsApp", "Resend", "PostHog", "Cloudflare"],
+      link: "https://circuitoarredepadel.com/"
+    },
+    {
       name: "Receipt Risk Detector",
       context: {
         en: "Open-source POC — 2026",
@@ -498,20 +579,45 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
         en: "Open-source POC that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis; it does not certify payment or authenticity.",
         es: "POC open source que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual; no certifica el pago ni la autenticidad."
       },
+      tech: ["Python", "FastAPI", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"],
       link: "https://receipt-risk-detector-web-production.up.railway.app/",
       sourceLink: "https://github.com/montesgp/receipt-risk-detector"
     },
     {
-      name: "Gestión de circuito deportivo",
+      name: "Orbitbar",
       context: {
-        en: "Verified public platform",
-        es: "Plataforma pública verificada"
+        en: "Open-source product — 2026",
+        es: "Producto open source — 2026"
       },
       description: {
-        en: "Centralized, fully responsive platform for managing sports circuits, tournaments, players, news, rankings, and related operations.",
-        es: "Plataforma centralizada y completamente responsive para gestionar circuitos deportivos, torneos, jugadores, noticias, rankings y operaciones relacionadas."
+        en: "Always-on-top cross-platform desktop bar that shows token usage and cost of local AI coding agents (Claude Code, Codex, OpenCode, Pi) per agent and per project, reading local files only, with signed automatic updates.",
+        es: "Barra de escritorio multiplataforma siempre visible que muestra el consumo de tokens y el costo de agentes de IA para programar (Claude Code, Codex, OpenCode, Pi) por agente y por proyecto, leyendo solo archivos locales, con actualizaciones automáticas firmadas."
       },
-      link: "https://circuitoarredepadel.com/"
+      tech: ["Tauri 2", "Rust", "TypeScript", "Vite", "SQLite", "GitHub Actions"],
+      link: "https://montesgp.github.io/orbitbar/",
+      linkLabel: {
+        en: "Visit product page",
+        es: "Ver página del producto"
+      },
+      sourceLink: "https://github.com/montesgp/orbitbar"
+    },
+    {
+      name: "Mini Browser",
+      context: {
+        en: "Open-source product — 2026",
+        es: "Producto open source — 2026"
+      },
+      description: {
+        en: "Minimal, chrome-less Chromium browser for screen sharing, streaming, and quick tests: no toolbar or address bar, a tab bar that slides in on hover, and Chromium's sandbox enabled, with builds for Windows, macOS, and Linux.",
+        es: "Navegador Chromium minimalista y sin barras para compartir pantalla, hacer streaming y pruebas rápidas: sin barra de herramientas ni de direcciones, con pestañas que aparecen al pasar el mouse y el sandbox de Chromium activo, con builds para Windows, macOS y Linux."
+      },
+      tech: ["Rust", "CEF", "Chromium", "GitHub Actions"],
+      link: "https://montesgp.github.io/mini-browser/",
+      linkLabel: {
+        en: "Visit product page",
+        es: "Ver página del producto"
+      },
+      sourceLink: "https://github.com/montesgp/mini-browser"
     },
     {
       name: "Incoders corporate site and admin platform",

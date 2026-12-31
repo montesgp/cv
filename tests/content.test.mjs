@@ -239,7 +239,7 @@ test("experience ownership and same-company data preserve verified CV facts", ()
 });
 
 test("each public experience exposes a reference person with role and phone", () => {
-  for (const item of cvContent.experience) {
+  for (const item of cvContent.experience.filter((entry) => entry.company !== "Freelance")) {
     assert.notEqual(item.company, "ECIC Systems", "ECIC must not be added as a public experience");
     assert.ok(item.reference, `${item.company} ${item.role} is missing a reference person`);
     assert.equal(typeof item.reference.name, "string", `${item.company} ${item.role} reference needs a name`);
@@ -331,7 +331,7 @@ test("added skills and verified public projects are present", () => {
 
   const circuit = cvContent.projects.find((project) => project.link === "https://circuitoarredepadel.com/");
   assert.ok(circuit, "missing sports circuit project");
-  assert.equal(circuit.name, "Gestión de circuito deportivo");
+  assert.equal(circuit.name, "Circuito Arre de Pádel");
   assert.match(circuit.description.en, /tournaments/i);
   assert.match(circuit.description.es, /torneos/i);
 
@@ -461,7 +461,11 @@ test("Receipt Risk Detector is the newest shipped project with localized demo an
   const receiptRiskDetector = cvContent.projects.find((project) => project.name === "Receipt Risk Detector");
 
   assert.ok(receiptRiskDetector, "missing Receipt Risk Detector shipped project");
-  assert.equal(cvContent.projects[0], receiptRiskDetector, "newest shipped project must lead the visual project list");
+  assert.equal(
+    cvContent.projects.find((project) => project.context.en.startsWith("Open-source")),
+    receiptRiskDetector,
+    "Receipt Risk Detector must lead the open-source projects"
+  );
   assert.deepEqual(receiptRiskDetector.context, {
     en: "Open-source POC — 2026",
     es: "POC open source — 2026"
@@ -477,4 +481,132 @@ test("Receipt Risk Detector is the newest shipped project with localized demo an
   assert.equal(cvContent.locales.en.sections.projects.sourceLinkLabel, "View source code");
   assert.equal(cvContent.locales.es.sections.projects.demoLinkLabel, "Abrir demo");
   assert.equal(cvContent.locales.es.sections.projects.sourceLinkLabel, "Ver código fuente");
+});
+
+const freelanceProducts = [
+  {
+    name: "Vaca Verde",
+    link: "https://vaca-verde.com.ar/",
+    tech: [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "Vite", "Tailwind CSS", "ARCA", "Railway", "Playwright"]
+  },
+  {
+    name: "Taller MotoGarage",
+    link: "https://tallermotogarage.com.ar/",
+    tech: ["SvelteKit", "Svelte 5", "Fastify", "Drizzle", "PostgreSQL", "Row-level security", "SSE", "Mercado Pago", "Docker", "Railway"]
+  },
+  {
+    name: "Black Roasters",
+    link: "https://www.blackroasters.com/",
+    tech: ["Tienda Nube", "Twig", "CSS", "JavaScript", "JSON-LD", "Open Graph", "SEO"]
+  },
+  {
+    name: "Circuito Arre de Pádel",
+    link: "https://circuitoarredepadel.com/",
+    tech: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Edge Functions", "WhatsApp", "Resend", "PostHog", "Cloudflare"]
+  },
+  {
+    name: "Receipt Risk Detector",
+    link: "https://receipt-risk-detector-web-production.up.railway.app/",
+    sourceLink: "https://github.com/montesgp/receipt-risk-detector",
+    tech: ["Python", "FastAPI", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"]
+  },
+  {
+    name: "Orbitbar",
+    link: "https://montesgp.github.io/orbitbar/",
+    sourceLink: "https://github.com/montesgp/orbitbar",
+    tech: ["Tauri 2", "Rust", "TypeScript", "Vite", "SQLite", "GitHub Actions"]
+  },
+  {
+    name: "Mini Browser",
+    link: "https://montesgp.github.io/mini-browser/",
+    sourceLink: "https://github.com/montesgp/mini-browser",
+    tech: ["Rust", "CEF", "Chromium", "GitHub Actions"]
+  }
+];
+
+test("freelance stage groups the independent work since leaving Urbetrack without a reference person", () => {
+  const freelance = cvContent.experience[0];
+
+  assert.equal(freelance.company, "Freelance");
+  assert.equal(freelance.role, "Full Stack Software Engineer");
+  assert.deepEqual(freelance.period, { en: "May 2026 — Present", es: "Mayo 2026 — Actualidad" });
+  assert.equal(cvContent.experience[1].company, "Urbetrack", "freelance stage must directly follow Urbetrack");
+  assert.equal("reference" in freelance, false, "freelance stage must not expose a reference person");
+  assert.equal(cvContent.experience.filter((item) => item.company === "Freelance").length, 1, "freelance work must be one grouped entry");
+
+  for (const language of languageCodes) {
+    const highlights = freelance.highlights[language].join(" ");
+    for (const product of freelanceProducts) {
+      assert.match(highlights, new RegExp(product.name), `${language} freelance highlights must mention ${product.name}`);
+    }
+    assert.match(highlights, /offline-first/);
+    assert.match(highlights, /outbox\/inbox/);
+    assert.doesNotMatch(highlights, /real[- ]time|tiempo real/i, "Vaca Verde sync must not be described as real time");
+  }
+
+  for (const tech of [".NET 10", "WPF", "SQLite", "PostgreSQL", "React", "SvelteKit", "Fastify", "Supabase", "Tienda Nube", "Python", "Rust", "Tauri 2", "Railway", "CI/CD"]) {
+    assert.ok(freelance.tech.includes(tech), `freelance tech must include ${tech}`);
+  }
+});
+
+test("freelance client products lead the project list, followed by own open-source products, each with its stack", () => {
+  assert.deepEqual(
+    cvContent.projects.slice(0, freelanceProducts.length).map((project) => project.name),
+    freelanceProducts.map((product) => product.name)
+  );
+
+  for (const [index, product] of freelanceProducts.entries()) {
+    const project = cvContent.projects[index];
+    assert.equal(project.link, product.link, `${product.name} link`);
+    assert.equal("sourceLink" in project ? project.sourceLink : undefined, product.sourceLink, `${product.name} source link`);
+    assert.deepEqual("tech" in project ? project.tech : undefined, product.tech, `${product.name} stack`);
+  }
+
+  for (const project of cvContent.projects.slice(0, 4)) {
+    assert.deepEqual(project.context, {
+      en: "Freelance — client product in production",
+      es: "Freelance — producto de cliente en producción"
+    });
+  }
+  for (const project of cvContent.projects.slice(5, 7)) {
+    assert.deepEqual(project.context, { en: "Open-source product — 2026", es: "Producto open source — 2026" });
+    assert.deepEqual(project.linkLabel, { en: "Visit product page", es: "Ver página del producto" });
+  }
+
+  const vacaVerde = cvContent.projects[0];
+  assert.match(vacaVerde.description.en, /offline/);
+  assert.match(vacaVerde.description.en, /outbox\/inbox/);
+  assert.match(vacaVerde.description.es, /sin conexión/);
+  assert.doesNotMatch(JSON.stringify(vacaVerde), /real[- ]time|tiempo real/i);
+  assert.match(cvContent.projects[2].description.en, /Ipanema/);
+  assert.match(cvContent.projects[2].description.en, /SEO/);
+});
+
+test("CV shell renders project stacks, project link labels, and hides the reference flip without a reference", async () => {
+  const React = await import("react");
+  const { createElement } = React;
+  globalThis.React = React; // tsx compiles JSX with the classic runtime because tsconfig keeps jsx: preserve for Next.js
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { default: CvShell } = await import("../src/components/CvShell.tsx");
+  const html = renderToStaticMarkup(createElement(CvShell, { content: cvContent }));
+
+  const experienceSection = html.slice(html.indexOf('id="experience"'), html.indexOf('id="skills"'));
+  const experienceCards = experienceSection.split('<li class="relative ').slice(1);
+  assert.equal(experienceCards.length, 7, "freelance plus six employment groups");
+  assert.match(experienceCards[0], /Freelance/);
+  assert.doesNotMatch(experienceCards[0], /aria-pressed/, "freelance card must not offer the reference flip");
+  for (const card of experienceCards.slice(1)) {
+    assert.match(card, /aria-pressed="false"/, "employment cards must keep the reference flip");
+  }
+
+  const projectsSection = html.slice(html.indexOf('id="projects"'), html.indexOf('id="education"'));
+  for (const project of cvContent.projects.filter((item) => "tech" in item)) {
+    const card = projectsSection.slice(projectsSection.indexOf(`>${project.name}<`));
+    for (const tech of project.tech) {
+      assert.ok(card.includes(`>${tech}</span>`), `${project.name} card must render ${tech}`);
+    }
+  }
+  assert.ok(projectsSection.split("Ver página del producto").length - 1 === 2, "Orbitbar and Mini Browser use the product page label");
+  assert.ok(projectsSection.split("Abrir demo").length - 1 === 1, "Receipt Risk Detector keeps the demo label");
+  assert.ok(projectsSection.split("Abrir enlace verificado").length - 1 >= 6, "client products and older projects keep the verified link label");
 });
