@@ -581,6 +581,12 @@ test("generated Modern and ATS PDFs include the freelance stage without a refere
       const freelanceBlock = textBetween(pdfText, "Full Stack Software Engineer", "Sr .Net Developer");
       assert.doesNotMatch(freelanceBlock, new RegExp(`${referenceLabel[language]}:`), `${variant}/${language} freelance must not print a reference`);
 
+      assert.doesNotMatch(textBetween(pdfText, "Vaca Verde | ", "Taller MotoGarage | "), /real[- ]time|tiempo real/i);
+      const productPageLabel = language === "en" ? "Visit product page" : "Ver página del producto";
+      for (const url of ["https://montesgp.github.io/orbitbar/", "https://montesgp.github.io/mini-browser/"]) {
+        assert.ok(pdfText.includes(`${productPageLabel}: ${url}`), `${variant}/${language} must label ${url} as product page`);
+      }
+
       for (const project of cvContent.projects.filter((item) => "tech" in item)) {
         assert.match(pdfText, new RegExp(`${project.name} \\| `), `${variant}/${language} missing ${project.name}`);
         const projectBlock = textBetween(pdfText, `${project.name} | `, " | ");

@@ -583,10 +583,30 @@ test("freelance client products lead the project list, followed by own open-sour
 });
 
 test("CV shell renders project stacks, project link labels, and hides the reference flip without a reference", async () => {
-  const shell = await readFile(new URL("../src/components/CvShell.tsx", import.meta.url), "utf8");
+  const React = await import("react");
+  const { createElement } = React;
+  globalThis.React = React; // tsx compiles JSX with the classic runtime because tsconfig keeps jsx: preserve for Next.js
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { default: CvShell } = await import("../src/components/CvShell.tsx");
+  const html = renderToStaticMarkup(createElement(CvShell, { content: cvContent }));
 
-  assert.match(shell, /"tech" in project/);
-  assert.match(shell, /"linkLabel" in project/);
-  assert.match(shell, /"reference" in item/);
-  assert.match(shell, /hasReference \? \(/);
+  const experienceSection = html.slice(html.indexOf('id="experience"'), html.indexOf('id="skills"'));
+  const experienceCards = experienceSection.split('<li class="relative ').slice(1);
+  assert.equal(experienceCards.length, 7, "freelance plus six employment groups");
+  assert.match(experienceCards[0], /Freelance/);
+  assert.doesNotMatch(experienceCards[0], /aria-pressed/, "freelance card must not offer the reference flip");
+  for (const card of experienceCards.slice(1)) {
+    assert.match(card, /aria-pressed="false"/, "employment cards must keep the reference flip");
+  }
+
+  const projectsSection = html.slice(html.indexOf('id="projects"'), html.indexOf('id="education"'));
+  for (const project of cvContent.projects.filter((item) => "tech" in item)) {
+    const card = projectsSection.slice(projectsSection.indexOf(`>${project.name}<`));
+    for (const tech of project.tech) {
+      assert.ok(card.includes(`>${tech}</span>`), `${project.name} card must render ${tech}`);
+    }
+  }
+  assert.ok(projectsSection.split("Ver página del producto").length - 1 === 2, "Orbitbar and Mini Browser use the product page label");
+  assert.ok(projectsSection.split("Abrir demo").length - 1 === 1, "Receipt Risk Detector keeps the demo label");
+  assert.ok(projectsSection.split("Abrir enlace verificado").length - 1 >= 6, "client products and older projects keep the verified link label");
 });
