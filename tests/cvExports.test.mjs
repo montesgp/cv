@@ -137,7 +137,7 @@ test("generated Modern and ATS PDFs include localized Receipt Risk Detector cont
 
 test("generated project links remain blue and clickable without tinting following project content", async () => {
   const receiptRiskDetector = cvContent.projects.find((project) => project.name === "Receipt Risk Detector");
-  const followingProject = cvContent.projects.find((project) => project.name === "Gestión de circuito deportivo");
+  const followingProject = cvContent.projects[cvContent.projects.indexOf(receiptRiskDetector) + 1];
   assert.ok(receiptRiskDetector);
   assert.ok(followingProject);
 
@@ -423,8 +423,11 @@ test("generated PDF CVs mirror corrected page data", async () => {
   }
 });
 
-test("generated Modern and ATS PDFs include references for every public experience", async () => {
-  for (const item of cvContent.experience) {
+test("generated Modern and ATS PDFs include references for every public employment experience", async () => {
+  const employment = cvContent.experience.filter((item) => item.company !== "Freelance");
+  assert.equal(employment.length, cvContent.experience.length - 1);
+
+  for (const item of employment) {
     assert.ok(item.reference, `${item.company} ${item.role} is missing a reference person`);
     assert.match(item.reference.name.trim(), /\S/, `${item.company} ${item.role} reference name cannot be blank`);
     assert.match(item.reference.role.trim(), /\S/, `${item.company} ${item.role} reference role/title cannot be blank`);
@@ -436,7 +439,7 @@ test("generated Modern and ATS PDFs include references for every public experien
       const pdf = await readFile(new URL(`../public/downloads/${getCvPdfExports(language)[variant].fileName}`, import.meta.url));
       const pdfText = extractPdfText(pdf);
 
-      for (const item of cvContent.experience) {
+      for (const item of employment) {
         const experienceText = textThrough(pdfText, item.company, item.reference.phone);
 
         assert.match(experienceText, new RegExp(item.role.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -560,4 +563,32 @@ test("root standard local PDF includes references and updated Luxsys technologie
   assert.match(itDeveloperText, /\.NET C#/);
   assert.match(itDeveloperText, /\.NET Framework 4\.5/);
   assert.doesNotMatch(itDeveloperText, /Tecnologías: [^\n]*Bejerman/);
+});
+
+test("generated Modern and ATS PDFs include the freelance stage without a reference and each product stack", async () => {
+  const freelance = cvContent.experience.find((item) => item.company === "Freelance");
+  assert.ok(freelance, "missing freelance experience");
+  const technologiesLabel = { en: "Technologies", es: "Tecnologías" };
+  const referenceLabel = { en: "Reference", es: "Referencia" };
+
+  for (const language of cvPdfExportLanguages) {
+    for (const variant of cvPdfVariants) {
+      const pdf = await readFile(new URL(`../public/downloads/${getCvPdfExports(language)[variant].fileName}`, import.meta.url));
+      const pdfText = extractPdfText(pdf);
+
+      assert.match(pdfText, /Full Stack Software Engineer/);
+      assert.match(pdfText, new RegExp(freelance.period[language]));
+      const freelanceBlock = textBetween(pdfText, "Full Stack Software Engineer", "Sr .Net Developer");
+      assert.doesNotMatch(freelanceBlock, new RegExp(`${referenceLabel[language]}:`), `${variant}/${language} freelance must not print a reference`);
+
+      for (const project of cvContent.projects.filter((item) => "tech" in item)) {
+        assert.match(pdfText, new RegExp(`${project.name} \\| `), `${variant}/${language} missing ${project.name}`);
+        const projectBlock = textBetween(pdfText, `${project.name} | `, " | ");
+        assert.ok(
+          projectBlock.includes(`${technologiesLabel[language]}: ${project.tech.join(variant === "ats" ? ", " : " · ")}`),
+          `${variant}/${language} ${project.name} must print its stack`
+        );
+      }
+    }
+  }
 });

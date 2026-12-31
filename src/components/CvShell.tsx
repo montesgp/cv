@@ -482,30 +482,33 @@ function ExperienceGroupCard({
   theme: ThemeStyle;
 }) {
   const isGrouped = group.grouped && group.items.length > 1;
+  const hasReference = group.items.some((item) => "reference" in item);
   const [isFlipped, setIsFlipped] = useState(false);
   const labels = experienceFlipLabels[language];
   const flipLabel = isFlipped ? labels.showHighlights : labels.showDetails;
 
   return (
     <li className={cx("relative rounded-[1.75rem] border p-6", theme.card)}>
-      <div className="min-h-8 pr-48">
+      <div className={cx(hasReference && "min-h-8 pr-48")}>
         {isGrouped ? <h3 className="text-2xl font-black">{group.company}</h3> : <h3 className="sr-only">{group.company}</h3>}
-        <button
-          type="button"
-          aria-pressed={isFlipped}
-          aria-label={`${flipLabel}: ${group.company}`}
-          onClick={() => setIsFlipped((current) => !current)}
-          className={cx(
-            "absolute right-6 top-6 rounded-full border px-3 py-1.5 text-xs font-bold outline-none transition",
-            theme.ring,
-            theme.selectorInactive
-          )}
-        >
-          {flipLabel}
-        </button>
+        {hasReference ? (
+          <button
+            type="button"
+            aria-pressed={isFlipped}
+            aria-label={`${flipLabel}: ${group.company}`}
+            onClick={() => setIsFlipped((current) => !current)}
+            className={cx(
+              "absolute right-6 top-6 rounded-full border px-3 py-1.5 text-xs font-bold outline-none transition",
+              theme.ring,
+              theme.selectorInactive
+            )}
+          >
+            {flipLabel}
+          </button>
+        ) : null}
       </div>
 
-      {isFlipped ? (
+      {isFlipped && hasReference ? (
         <div className={cx("mt-5", isGrouped && "space-y-6")}>
           {group.items.map((item) => (
             <article key={`${item.company}-${item.role}-${item.period.en}-reference`} className={cx("rounded-3xl border p-4", theme.cardMuted)}>
@@ -519,15 +522,17 @@ function ExperienceGroupCard({
                   <p key={highlight}>{highlight}</p>
                 ))}
               </div>
-              <dl className="mt-5 grid gap-1 text-sm">
-                <dt className={cx("font-bold", theme.accent)}>{labels.reference}</dt>
-                <dd className="font-semibold">{item.reference.name}</dd>
-                <dd className="opacity-80">{item.reference.role}</dd>
-                <dd className="opacity-80">
-                  <span className="font-semibold">{labels.phone}: </span>
-                  {item.reference.phone}
-                </dd>
-              </dl>
+              {"reference" in item ? (
+                <dl className="mt-5 grid gap-1 text-sm">
+                  <dt className={cx("font-bold", theme.accent)}>{labels.reference}</dt>
+                  <dd className="font-semibold">{item.reference.name}</dd>
+                  <dd className="opacity-80">{item.reference.role}</dd>
+                  <dd className="opacity-80">
+                    <span className="font-semibold">{labels.phone}: </span>
+                    {item.reference.phone}
+                  </dd>
+                </dl>
+              ) : null}
             </article>
           ))}
         </div>
@@ -622,12 +627,23 @@ function Projects({
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {content.projects.map((project) => {
             const sourceLink = "sourceLink" in project && typeof project.sourceLink === "string" ? project.sourceLink : undefined;
+            const stack: readonly string[] = "tech" in project ? project.tech : [];
+            const linkLabel = "linkLabel" in project ? localize(project.linkLabel, language) : sourceLink ? copy.demoLinkLabel : copy.linkLabel;
 
             return (
             <article key={project.name} className={cx("rounded-[1.75rem] border p-6", theme.card)}>
               <p className={cx("text-sm font-bold", theme.accent)}>{localize(project.context, language)}</p>
               <h3 className="mt-2 text-2xl font-black">{project.name}</h3>
               <p className="mt-4 text-sm leading-7 opacity-85">{localize(project.description, language)}</p>
+              {stack.length > 0 ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {stack.map((tech) => (
+                    <span key={tech} className={cx("rounded-full border px-3 py-1 text-xs font-semibold", theme.chip)}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
               {project.link || sourceLink ? (
                 <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
                   {project.link ? (
@@ -637,7 +653,7 @@ function Projects({
                       rel="noreferrer"
                       className={cx("inline-flex rounded-full text-sm font-bold underline-offset-4 outline-none hover:underline", theme.accent, theme.ring)}
                     >
-                      {sourceLink ? copy.demoLinkLabel : copy.linkLabel}
+                      {linkLabel}
                     </a>
                   ) : null}
                   {sourceLink ? (

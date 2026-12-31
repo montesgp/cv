@@ -140,9 +140,20 @@ function formatReference(item, labels) {
   return `${labels.reference}: ${item.role} — ${item.reference.name}, ${item.reference.role}, ${item.reference.phone}`;
 }
 
+function addProjectStack(doc, project, labels, separator, options = {}) {
+  if (!project.tech?.length) {
+    return;
+  }
+
+  doc.font("Helvetica").fontSize(8).fillColor(options.color ?? "#475569").text(`${labels.technologies}: ${project.tech.join(separator)}`, {
+    width: 500,
+    lineGap: 1
+  });
+}
+
 function addProjectLinks(doc, project, labels, options = {}) {
   const links = [
-    [labels.demo, project.link],
+    [project.linkLabel && options.language ? localize(project.linkLabel, options.language) : labels.demo, project.link],
     [labels.sourceCode, project.sourceLink]
   ].filter(([, link]) => link);
 
@@ -193,7 +204,7 @@ function addModernExperienceItem(doc, item, language, labels, options = {}) {
     width: bulletWidth + 20,
     lineGap: 1
   });
-  if (options.includeReference !== false) {
+  if (options.includeReference !== false && item.reference) {
     doc.moveDown(0.12);
     doc.font("Helvetica").fontSize(8).fillColor("#475569").text(formatReference(item, labels), {
       width: bulletWidth + 20,
@@ -217,7 +228,7 @@ function addAtsExperienceItem(doc, item, language, labels, options = {}) {
   }
   doc.x = left;
   doc.font("Helvetica").fontSize(8.5).text(`${labels.technologies}: ${item.tech.join(", ")}`, { width });
-  if (options.includeReference !== false) {
+  if (options.includeReference !== false && item.reference) {
     doc.x = left;
     doc.font("Helvetica").fontSize(8.5).text(formatReference(item, labels), { width });
   }
@@ -299,10 +310,11 @@ function renderModernCv(doc, language) {
 
   addSectionTitle(doc, labels.selectedProjects, "#0F172A");
   for (const project of cvContent.projects) {
-    ensureSpace(doc, 94);
+    ensureSpace(doc, 106);
     doc.font("Helvetica-Bold").fontSize(10).fillColor("#111827").text(`${project.name} | ${localize(project.context, language)}`);
     doc.font("Helvetica").fontSize(8.7).fillColor("#334155").text(localize(project.description, language), { width: 500, lineGap: 1.5 });
-    addProjectLinks(doc, project, labels);
+    addProjectStack(doc, project, labels, " · ");
+    addProjectLinks(doc, project, labels, { language });
     doc.moveDown(0.45);
   }
 
@@ -361,13 +373,14 @@ function renderAtsCv(doc, language) {
 
   addSectionTitle(doc, labels.projects, "#000000");
   for (const project of cvContent.projects) {
-    ensureSpace(doc, 84);
+    ensureSpace(doc, 96);
     doc.font("Helvetica-Bold").fontSize(9.5).fillColor("#000000").text(`${project.name} | ${localize(project.context, language)}`);
     doc.font("Helvetica").fontSize(8.7).fillColor("#000000").text(localize(project.description, language), {
       width: 500,
       lineGap: 1.5
     });
-    addProjectLinks(doc, project, labels, { labelColor: "#000000", linkColor: "#0000EE" });
+    addProjectStack(doc, project, labels, ", ", { color: "#000000" });
+    addProjectLinks(doc, project, labels, { language, labelColor: "#000000", linkColor: "#0000EE" });
     doc.moveDown(0.35);
   }
 
