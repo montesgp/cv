@@ -274,15 +274,15 @@ test("generated PDF summaries mirror the concise page summary", async () => {
 
       assert.match(pdfText, new RegExp(expectedSummary.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
       if (language === "en") {
-        assert.match(pdfText, /Software Engineer with 10\+/);
+        assert.match(pdfText, /Software Engineer with 12\+ years in the tech industry/);
         assert.match(pdfText, /Software Engineer/);
-        assert.doesNotMatch(pdfText, /Software Developer with 10\+/i);
+        assert.doesNotMatch(pdfText, /Software Developer with 1[02]\+/i);
         assert.doesNotMatch(pdfText, /automation/i);
       }
       if (language === "es") {
-        assert.match(pdfText, /Ingeniero de Software 10\+/);
+        assert.match(pdfText, /Ingeniero de Software con más de 12 años en la industria tecnológica/);
         assert.match(pdfText, /Ingeniero de Software/);
-        assert.doesNotMatch(pdfText, /Desarrollador de Software con 10\+/i);
+        assert.doesNotMatch(pdfText, /Desarrollador de Software con 1[02]\+/i);
         assert.doesNotMatch(pdfText, /automatización/i);
       }
     }
@@ -329,7 +329,7 @@ test("generated PDF CVs mirror corrected page data", async () => {
   assert.match(pageText, /WCF communication module/i);
   assert.match(pageText, /Codeicus/);
   assert.match(pageText, /Luxsys S\.R\.L/);
-  assert.doesNotMatch(pageText, /ECIC Systems|Technical Support|Web Designer|Luxsys S\.R\.L \/ Freelance/);
+  assert.doesNotMatch(pageText, /Luxsys S\.R\.L \/ Freelance/);
   assert.deepEqual(
     unxItems.map((item) => `${item.role} | ${item.period.en}`),
     ["Sr Software Developer | September 2021 — April 2022", "Software Architect | April 2022 — November 2022"]
@@ -374,7 +374,7 @@ test("generated PDF CVs mirror corrected page data", async () => {
       assert.match(pdfText, /Sideas[\s\S]*Angular Material/);
       assert.match(pdfText, /Codeicus/);
       assert.match(pdfText, /Luxsys S\.R\.L/);
-      assert.doesNotMatch(pdfText, /ECIC Systems|Technical Support|Web Designer|Luxsys S\.R\.L \/ Freelance/);
+      assert.doesNotMatch(pdfText, /Luxsys S\.R\.L \/ Freelance/);
       assert.doesNotMatch(pdfText, /March 2020 — December 2020|Marzo 2020 — Diciembre 2020/);
       const skillStart = language === "en" ? (variant === "modern" ? "CORE SKILLS" : "SKILLS") : (variant === "modern" ? "HABILIDADES PRINCIPALES" : "HABILIDADES");
       const experienceStart = language === "en" ? (variant === "modern" ? "EXPERIENCE" : "PROFESSIONAL EXPERIENCE") : (variant === "modern" ? "EXPERIENCIA" : "EXPERIENCIA PROFESIONAL");
@@ -425,7 +425,8 @@ test("generated PDF CVs mirror corrected page data", async () => {
 
 test("generated Modern and ATS PDFs include references for every public employment experience", async () => {
   const employment = cvContent.experience.filter((item) => item.company !== "Freelance");
-  assert.equal(employment.length, cvContent.experience.length - 1);
+  assert.equal(employment.length, cvContent.experience.length - 2);
+  assert.ok(employment.some((item) => item.company === "ECIC Systems"), "ECIC Systems must be a public employment experience");
 
   for (const item of employment) {
     assert.ok(item.reference, `${item.company} ${item.role} is missing a reference person`);
@@ -595,6 +596,27 @@ test("generated Modern and ATS PDFs include the freelance stage without a refere
           `${variant}/${language} ${project.name} must print its stack`
         );
       }
+    }
+  }
+});
+
+test("generated Modern and ATS PDFs include the ECIC Systems and early freelance web designer roles", async () => {
+  const webDesigner = cvContent.experience.find((item) => item.role === "Web Designer");
+  assert.ok(webDesigner, "missing Web Designer role");
+
+  for (const language of cvPdfExportLanguages) {
+    for (const variant of cvPdfVariants) {
+      const pdf = await readFile(new URL(`../public/downloads/${getCvPdfExports(language)[variant].fileName}`, import.meta.url));
+      const pdfText = extractPdfText(pdf);
+
+      assert.match(pdfText, /ECIC Systems[\s\S]*Technical Support[\s\S]*Cardinali, Ezequiel[\s\S]*\(341\) 2021075/);
+      const webDesignerText = textBetween(pdfText, "Web Designer", variant === "modern" ? (language === "en" ? "SELECTED PROJECTS" : "PROYECTOS") : (language === "en" ? "PROJECTS" : "PROYECTOS"));
+      assert.match(webDesignerText, new RegExp(webDesigner.period[language]));
+      assert.match(webDesignerText, /WordPress/);
+      assert.match(webDesignerText, /Hostinger/);
+      assert.doesNotMatch(webDesignerText, /Reference:|Referencia:/, `${variant}/${language} web designer must not print a reference`);
+      assert.match(pdfText, language === "en" ? /12\+ years in the tech industry/ : /más de 12 años en la industria tecnológica/);
+      assert.doesNotMatch(pdfText, /10\+/);
     }
   }
 });
