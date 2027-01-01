@@ -77,13 +77,13 @@ export const cvContent = {
       hero: {
         eyebrow: "Software Engineer",
         title: "Backend, cloud, and product delivery with a practical engineering mindset.",
-        subtitle: "Software Engineer with 10+ years creating scalable, maintainable solutions focused on architecture, design, Clean Code, Clean Architecture, DDD, SDD, and TDD. Currently following AI-agent workflows under human technical direction.",
+        subtitle: "Software Engineer with 12+ years in the tech industry, creating scalable, maintainable solutions focused on architecture, design, Clean Code, Clean Architecture, DDD, SDD, and TDD. Currently following AI-agent workflows under human technical direction.",
         primaryCta: "Contact me",
         secondaryCta: "View experience",
         availability: "Available for software development, architecture support, and integration work.",
         flipToBackLabel: "Read professional description",
         flipToFrontLabel: "Back to highlights",
-        cardBack: `More than 10 years of experience developing solutions for companies across different sectors.
+        cardBack: `More than 12 years in the tech industry, developing solutions for companies across different sectors.
 
 My approach combines software architecture, design, and good development practices to build maintainable, scalable, high-quality products. I believe good design reduces costs, facilitates product evolution, and minimizes long-term risks.
 
@@ -96,8 +96,8 @@ I stay continuously up to date with technology with the aim of transforming busi
       },
       stats: [
         {
-          value: "10+",
-          label: "years across software delivery",
+          value: "12+",
+          label: "years in the tech industry",
           detail: "From BPM integrations to senior development and architecture decisions."
         },
         {
@@ -182,13 +182,13 @@ I stay continuously up to date with technology with the aim of transforming busi
       hero: {
         eyebrow: "Ingeniero de Software",
         title: "Backend, cloud y entrega de producto con criterio práctico de ingeniería.",
-        subtitle: "Ingeniero de Software 10+ años creando soluciones escalables y mantenibles con foco en arquitectura, diseño, Clean Code, Clean Architecture, DDD, SDD, TDD. Respetando actualmente flujos de trabajo con agentes IA bajo dirección técnica humana.",
+        subtitle: "Ingeniero de Software con más de 12 años en la industria tecnológica, creando soluciones escalables y mantenibles con foco en arquitectura, diseño, Clean Code, Clean Architecture, DDD, SDD, TDD. Respetando actualmente flujos de trabajo con agentes IA bajo dirección técnica humana.",
         primaryCta: "Contactarme",
         secondaryCta: "Ver experiencia",
         availability: "Disponible para desarrollo de software, soporte de arquitectura e integraciones.",
         flipToBackLabel: "Leer descripción profesional",
         flipToFrontLabel: "Volver a destacados",
-        cardBack: `Más de 10 años de experiencia desarrollando soluciones para empresas de distintos sectores.
+        cardBack: `Más de 12 años en la industria tecnológica, desarrollando soluciones para empresas de distintos sectores.
 
 Mi enfoque combina arquitectura de software, diseño y buenas prácticas de desarrollo para construir productos mantenibles, escalables y de alta calidad. Creo que un buen diseño reduce costos, facilita la evolución del producto y minimiza riesgos a largo plazo.
 
@@ -201,8 +201,8 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
       },
       stats: [
         {
-          value: "10+",
-          label: "años en entrega de software",
+          value: "12+",
+          label: "años en la industria tecnológica",
           detail: "Desde integraciones BPM hasta desarrollo senior y decisiones de arquitectura."
         },
         {
@@ -458,6 +458,37 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
         phone: "(011) 3684-2464"
       },
       tech: ["BPM", "Technical leadership", "Estimation", "Project follow-up", "C#"]
+    },
+    {
+      company: "ECIC Systems",
+      role: "Technical Support",
+      period: {
+        en: "August 2015 — August 2016",
+        es: "Agosto 2015 — Agosto 2016"
+      },
+      highlights: {
+        en: ["Provided hardware and software technical support to operators of the S.O.S network in Rosario."],
+        es: ["Soporte técnico de hardware y software a operadores de la red S.O.S en Rosario."]
+      },
+      reference: {
+        name: "Cardinali, Ezequiel",
+        role: "Technical Leader",
+        phone: "(341) 2021075"
+      },
+      tech: ["Hardware", "Software", "Technical support"]
+    },
+    {
+      company: "Freelance",
+      role: "Web Designer",
+      period: {
+        en: "August 2014 — August 2015",
+        es: "Agosto 2014 — Agosto 2015"
+      },
+      highlights: {
+        en: ["Built and hosted business websites with WordPress and Hostinger.", "Repaired and assembled hardware (PCs, notebooks, displays), installed operating systems, and performed maintenance."],
+        es: ["Construcción y alojamiento de sitios web empresariales con WordPress y Hostinger.", "Reparación e integración de hardware (PCs, notebooks, displays), instalación de sistemas operativos y mantenimiento."]
+      },
+      tech: ["WordPress", "Hostinger", "Hardware repair", "Operating systems"]
     }
   ],
   skills: [

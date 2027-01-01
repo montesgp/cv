@@ -136,16 +136,17 @@ test("hero focus chips use the requested professional positioning only", () => {
 
 test("page profile summary is concise, human-directed, and excludes automation", () => {
   const expectedSummaries = {
-    en: "Software Engineer with 10+ years creating scalable, maintainable solutions focused on architecture, design, Clean Code, Clean Architecture, DDD, SDD, and TDD. Currently following AI-agent workflows under human technical direction.",
-    es: "Ingeniero de Software 10+ años creando soluciones escalables y mantenibles con foco en arquitectura, diseño, Clean Code, Clean Architecture, DDD, SDD, TDD. Respetando actualmente flujos de trabajo con agentes IA bajo dirección técnica humana."
+    en: "Software Engineer with 12+ years in the tech industry, creating scalable, maintainable solutions focused on architecture, design, Clean Code, Clean Architecture, DDD, SDD, and TDD. Currently following AI-agent workflows under human technical direction.",
+    es: "Ingeniero de Software con más de 12 años en la industria tecnológica, creando soluciones escalables y mantenibles con foco en arquitectura, diseño, Clean Code, Clean Architecture, DDD, SDD, TDD. Respetando actualmente flujos de trabajo con agentes IA bajo dirección técnica humana."
   };
 
   for (const code of languageCodes) {
     const summary = cvContent.locales[code].hero.subtitle;
 
     assert.equal(summary, expectedSummaries[code]);
-    assert.ok(summary.length <= 280, `${code} summary must stay suitable for PDF layout`);
-    assert.match(summary, /10\+/);
+    assert.ok(summary.length <= 290, `${code} summary must stay suitable for PDF layout`);
+    assert.match(summary, /12\+ years in the tech industry|más de 12 años en la industria tecnológica/);
+    assert.doesNotMatch(summary, /10\+|\b10 (years|años)\b/);
     assert.match(summary, /architecture|arquitectura/i);
     assert.match(summary, /design|diseño/i);
     assert.match(summary, /Clean Code/);
@@ -221,9 +222,6 @@ test("experience ownership and same-company data preserve verified CV facts", ()
 
   const publicText = JSON.stringify(cvContent);
   for (const forbidden of [
-    /ECIC Systems/,
-    /Technical Support/,
-    /Web Designer/,
     /Luxsys S\.R\.L \/ Freelance/,
     /March 2020 — December 2020/,
     /Marzo 2020 — Diciembre 2020/,
@@ -240,7 +238,6 @@ test("experience ownership and same-company data preserve verified CV facts", ()
 
 test("each public experience exposes a reference person with role and phone", () => {
   for (const item of cvContent.experience.filter((entry) => entry.company !== "Freelance")) {
-    assert.notEqual(item.company, "ECIC Systems", "ECIC must not be added as a public experience");
     assert.ok(item.reference, `${item.company} ${item.role} is missing a reference person`);
     assert.equal(typeof item.reference.name, "string", `${item.company} ${item.role} reference needs a name`);
     assert.equal(typeof item.reference.role, "string", `${item.company} ${item.role} reference needs a role/title`);
@@ -249,6 +246,44 @@ test("each public experience exposes a reference person with role and phone", ()
     assert.match(item.reference.role.trim(), /\S/, `${item.company} ${item.role} reference role/title cannot be blank`);
     assert.match(item.reference.phone.trim(), /\d/, `${item.company} ${item.role} reference phone must include digits`);
   }
+});
+
+test("oldest roles add ECIC Systems technical support and early freelance web design after Luxsys", () => {
+  const luxsysLeaderIndex = cvContent.experience.findIndex((item) => item.company === "Luxsys S.R.L" && item.role === "Technical Leader");
+  const [ecic, webDesigner, ...rest] = cvContent.experience.slice(luxsysLeaderIndex + 1);
+
+  assert.equal(rest.length, 0, "ECIC Systems and Web Designer must be the two oldest roles");
+  assert.equal(ecic.company, "ECIC Systems");
+  assert.equal(ecic.role, "Technical Support");
+  assert.deepEqual(ecic.period, { en: "August 2015 — August 2016", es: "Agosto 2015 — Agosto 2016" });
+  assert.deepEqual(ecic.highlights.es, ["Soporte técnico de hardware y software a operadores de la red S.O.S en Rosario."]);
+  assert.match(ecic.highlights.en.join(" "), /hardware and software technical support/i);
+  assert.match(ecic.highlights.en.join(" "), /S\.O\.S network/);
+  assert.match(ecic.highlights.en.join(" "), /Rosario/);
+  assert.deepEqual(ecic.reference, { name: "Cardinali, Ezequiel", role: "Technical Leader", phone: "(341) 2021075" });
+  assert.ok(ecic.tech.length > 0, "ECIC Systems must list tags like the other roles");
+
+  assert.equal(webDesigner.company, "Freelance");
+  assert.equal(webDesigner.role, "Web Designer");
+  assert.deepEqual(webDesigner.period, { en: "August 2014 — August 2015", es: "Agosto 2014 — Agosto 2015" });
+  assert.deepEqual(webDesigner.highlights.es, [
+    "Construcción y alojamiento de sitios web empresariales con WordPress y Hostinger.",
+    "Reparación e integración de hardware (PCs, notebooks, displays), instalación de sistemas operativos y mantenimiento."
+  ]);
+  assert.equal(webDesigner.highlights.en.length, 2);
+  assert.match(webDesigner.highlights.en[0], /WordPress and Hostinger/);
+  assert.match(webDesigner.highlights.en[1], /PCs, notebooks, displays/);
+  assert.equal("reference" in webDesigner, false, "freelance stages do not expose a reference person");
+  assert.ok(webDesigner.tech.includes("WordPress"));
+  assert.ok(webDesigner.tech.includes("Hostinger"));
+});
+
+test("experience figure reads 12+ years in the industry in stats and hero copy", () => {
+  assert.equal(cvContent.locales.en.stats[0].value, "12+");
+  assert.equal(cvContent.locales.es.stats[0].value, "12+");
+  assert.match(cvContent.locales.en.stats[0].label, /tech industry/);
+  assert.match(cvContent.locales.es.stats[0].label, /industria tecnológica/);
+  assert.doesNotMatch(JSON.stringify(cvContent.locales), /10\+|More than 10 years|Más de 10 años/);
 });
 
 test("Luxsys role technologies preserve the requested role-specific distinctions", () => {
@@ -409,11 +444,11 @@ test("project contexts use corrected company and institution associations", () =
 });
 
 test("hero card back exposes accessible bilingual professional descriptions", () => {
-  assert.match(cvContent.locales.es.hero.cardBack, /Más de 10 años de experiencia/);
+  assert.match(cvContent.locales.es.hero.cardBack, /Más de 12 años en la industria tecnológica/);
   assert.match(cvContent.locales.es.hero.cardBack, /Clean Code y Clean Architecture/);
   assert.match(cvContent.locales.es.hero.cardBack, /Domain-Driven Design/);
   assert.match(cvContent.locales.es.hero.cardBack, /agentes de Inteligencia Artificial especializados/);
-  assert.match(cvContent.locales.en.hero.cardBack, /More than 10 years of experience/);
+  assert.match(cvContent.locales.en.hero.cardBack, /More than 12 years in the tech industry/);
   assert.match(cvContent.locales.en.hero.cardBack, /Clean Code and Clean Architecture/);
   assert.match(cvContent.locales.en.hero.cardBack, /Domain-Driven Design/);
   assert.match(cvContent.locales.en.hero.cardBack, /specialized Artificial Intelligence agents/);
@@ -539,7 +574,11 @@ test("freelance stage groups the independent work since leaving Urbetrack withou
   assert.deepEqual(freelance.period, { en: "May 2026 — Present", es: "Mayo 2026 — Actualidad" });
   assert.equal(cvContent.experience[1].company, "Urbetrack", "freelance stage must directly follow Urbetrack");
   assert.equal("reference" in freelance, false, "freelance stage must not expose a reference person");
-  assert.equal(cvContent.experience.filter((item) => item.company === "Freelance").length, 1, "freelance work must be one grouped entry");
+  assert.deepEqual(
+    cvContent.experience.filter((item) => item.company === "Freelance").map((item) => item.role),
+    ["Full Stack Software Engineer", "Web Designer"],
+    "current freelance work stays one grouped entry; the early Web Designer stage is a separate oldest role"
+  );
 
   for (const language of languageCodes) {
     const highlights = freelance.highlights[language].join(" ");
@@ -614,12 +653,15 @@ test("CV shell renders project stacks, project link labels, and hides the refere
 
   const experienceSection = html.slice(html.indexOf('id="experience"'), html.indexOf('id="skills"'));
   const experienceCards = experienceSection.split('<li class="relative ').slice(1);
-  assert.equal(experienceCards.length, 7, "freelance plus six employment groups");
+  assert.equal(experienceCards.length, 9, "freelance, six employment groups, ECIC Systems, and the early freelance web designer stage");
   assert.match(experienceCards[0], /Freelance/);
   assert.doesNotMatch(experienceCards[0], /aria-pressed/, "freelance card must not offer the reference flip");
-  for (const card of experienceCards.slice(1)) {
+  for (const card of experienceCards.slice(1, -1)) {
     assert.match(card, /aria-pressed="false"/, "employment cards must keep the reference flip");
   }
+  assert.match(experienceCards[7], /ECIC Systems/);
+  assert.match(experienceCards[8], /Web Designer/);
+  assert.doesNotMatch(experienceCards[8], /aria-pressed/, "early freelance card has no reference flip");
 
   const projectsSection = html.slice(html.indexOf('id="projects"'), html.indexOf('id="education"'));
   for (const project of cvContent.projects.filter((item) => "tech" in item)) {
