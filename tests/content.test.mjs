@@ -502,12 +502,12 @@ test("Receipt Risk Detector is the newest shipped project with localized demo an
     "Receipt Risk Detector must lead the open-source projects"
   );
   assert.deepEqual(receiptRiskDetector.context, {
-    en: "Open-source POC — 2026",
-    es: "POC open source — 2026"
+    en: "Open-source product in production — 2026",
+    es: "Producto open source en producción — 2026"
   });
   assert.deepEqual(receiptRiskDetector.description, {
-    en: "Open-source POC that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis; it does not certify payment or authenticity.",
-    es: "POC open source que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual; no certifica el pago ni la autenticidad."
+    en: "Open-source engine in production with a public demo that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis, without ML models trained on real transfers; it does not certify payment or authenticity.",
+    es: "Motor open source en producción con demo pública que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual, sin modelos de ML entrenados con transferencias reales; no certifica el pago ni la autenticidad."
   });
   assert.equal(receiptRiskDetector.link, "https://montesgp.github.io/receipt-risk-detector/");
   assert.equal(receiptRiskDetector.sourceLink, "https://github.com/montesgp/receipt-risk-detector");

@@ -624,12 +624,12 @@ Me mantengo en constante actualización tecnológica con objetivo en transformar
     {
       name: "Receipt Risk Detector",
       context: {
-        en: "Open-source POC — 2026",
-        es: "POC open source — 2026"
+        en: "Open-source product in production — 2026",
+        es: "Producto open source en producción — 2026"
       },
       description: {
-        en: "Open-source POC that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis; it does not certify payment or authenticity.",
-        es: "POC open source que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual; no certifica el pago ni la autenticidad."
+        en: "Open-source engine in production with a public demo that analyzes images of Argentine bank-transfer receipts and returns an explainable fraud-risk assessment to support manual reconciliation. It combines local OCR, metadata/C2PA inspection, deterministic financial rules, and visual analysis, without ML models trained on real transfers; it does not certify payment or authenticity.",
+        es: "Motor open source en producción con demo pública que analiza imágenes de comprobantes de transferencias bancarias argentinas y devuelve una evaluación explicable del riesgo de fraude para apoyar la conciliación manual. Combina OCR local, inspección de metadatos/C2PA, reglas financieras determinísticas y análisis visual, sin modelos de ML entrenados con transferencias reales; no certifica el pago ni la autenticidad."
       },
       tech: ["Python", "FastAPI", "PyTorch", "OpenCV", "OCR", "C2PA", "SvelteKit", "Railway"],
       link: "https://montesgp.github.io/receipt-risk-detector/",
